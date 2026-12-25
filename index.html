@@ -1,0 +1,3600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單選題盲解雷達訓練營 V2｜30天出題結構破題系統</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS: DARK & LIGHT THEME (HIGH CONTRAST, EYE-CARE)
+       ========================================================================= */
+    :root[data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-header: rgba(15, 23, 42, 0.92);
+      --bg-card: #111a2e;
+      --bg-card-soft: #17233b;
+      --bg-input: #0d1526;
+      --bg-hover: #1e2d4a;
+      --border: #243452;
+      --border-strong: #364b73;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.42);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(129, 140, 248, 0.16);
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.42);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.42);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.42);
+      --violet: #a78bfa;
+      --violet-bg: rgba(139, 92, 246, 0.16);
+      --redacted-bg: #020617;
+      --redacted-text: #38bdf8;
+      --redacted-border: #334155;
+      --revealed-bg: rgba(99, 102, 241, 0.22);
+      --revealed-text: #c7d2fe;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --hero-grad: linear-gradient(135deg, #172554 0%, #1e1b4b 55%, #0f172a 100%);
+    }
+
+    :root[data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-card-soft: #f8fafc;
+      --bg-input: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-bg: rgba(2, 132, 199, 0.10);
+      --accent-border: rgba(2, 132, 199, 0.38);
+      --indigo: #4f46e5;
+      --indigo-bg: rgba(79, 70, 229, 0.10);
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.10);
+      --emerald-border: rgba(5, 150, 105, 0.38);
+      --rose: #e11d48;
+      --rose-bg: rgba(225, 29, 72, 0.10);
+      --rose-border: rgba(225, 29, 72, 0.38);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.42);
+      --violet: #7c3aed;
+      --violet-bg: rgba(124, 58, 237, 0.10);
+      --redacted-bg: #0f172a;
+      --redacted-text: #f8fafc;
+      --redacted-border: #334155;
+      --revealed-bg: #e0e7ff;
+      --revealed-text: #3730a3;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --hero-grad: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #eef2ff 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================================
+       2. LAYOUT & NAVIGATION
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text-main); }
+    .nav-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Theme Segmented Switcher */
+    .theme-seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .theme-opt {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .theme-opt:hover { color: var(--text-main); }
+    .theme-opt.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .view-section { display: none; animation: fadeIn 0.22s ease-out; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       3. CARDS, GRIDS & BUTTONS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text-main);
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .hero-card {
+      background: var(--hero-grad);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+    .stat-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .bar-track {
+      height: 6px;
+      background: var(--bg-card-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px;
+    }
+    .quick-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.16s ease;
+    }
+    .quick-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+    .quick-btn.highlight {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+    .quick-btn.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+    .quick-btn.danger {
+      border-color: var(--rose-border);
+      background: var(--rose-bg);
+    }
+    .quick-ico { font-size: 20px; flex-shrink: 0; }
+    .quick-t { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+    .quick-s { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .radar-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 780px) { .radar-cols { grid-template-columns: 1fr; } }
+    .radar-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-item {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .skill-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .skill-meta { font-size: 11px; color: var(--text-muted); }
+
+    .btn-sm {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--indigo);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* =========================================================================
+       4. QUIZ ARENA, BLACKOUT & NAVIGATOR
+       ========================================================================= */
+    .quiz-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toggle-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill.on-dark {
+      background: #020617;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+    .toggle-pill.on-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .pill-state {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+    }
+    .toggle-pill.on-dark .pill-state { background: #38bdf8; color: #020617; }
+    .toggle-pill.on-amber .pill-state { background: var(--amber); color: #0f172a; }
+
+    .filter-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .filter-select:focus { border-color: var(--accent); }
+
+    /* Navigator Grid */
+    .nav-drawer {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .nav-drawer.open { display: block; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+    .q-dot {
+      appearance: none;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .q-dot.st-ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
+    .q-dot.st-no { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
+    .q-dot.current { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); color: var(--text-main); }
+
+    /* Timer */
+    .timer-box {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .timer-box.show { display: block; }
+    .timer-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+    .tag-accent { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+    .tag-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .tag-violet { background: var(--violet-bg); border-color: rgba(167, 139, 250, 0.4); color: var(--violet); }
+
+    .q-stem {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .hint-box {
+      display: none;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .hint-box.show { display: block; }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.55;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+    .opt-btn.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--rose);
+      color: #ffffff;
+      border-color: var(--rose);
+    }
+    .opt-btn.is-dim { opacity: 0.58; }
+
+    /* Blackout Terms */
+    .redacted-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--redacted-bg);
+      color: var(--redacted-text);
+      border: 1px solid var(--redacted-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+    }
+    .term-revealed {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--revealed-bg);
+      color: var(--revealed-text);
+      font-weight: 700;
+      border-bottom: 1.5px dashed var(--indigo);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       5. X-RAY FEEDBACK PANEL & FREQUENCY MATRIX
+       ========================================================================= */
+    .xray-card {
+      display: none;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .xray-card.show { display: block; }
+    .xray-card.win { border-color: var(--emerald); }
+    .xray-card.lose { border-color: var(--rose); }
+    .xray-banner {
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .xray-card.win .xray-banner { background: var(--emerald-bg); color: var(--emerald); border-bottom: 1px solid var(--emerald-border); }
+    .xray-card.lose .xray-banner { background: var(--rose-bg); color: var(--rose); border-bottom: 1px solid var(--rose-border); }
+    .xray-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 15px; }
+
+    .hl-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hl-chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+    }
+    .hl-chip.trigger { background: var(--accent-bg); border-color: var(--accent-border); }
+    .hl-chip.extreme { background: var(--rose-bg); border-color: var(--rose-border); }
+    .hl-chip.hedge { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .hl-chip.matrix { background: var(--violet-bg); border-color: rgba(167, 139, 250, 0.45); }
+    .hl-chip.trap { background: var(--amber-bg); border-color: var(--amber-border); }
+
+    .steps-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .steps-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .steps-ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .steps-ol li { margin-bottom: 6px; }
+
+    /* Frequency Matrix Panel */
+    .matrix-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .matrix-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) { .matrix-grid-2 { grid-template-columns: 1fr; } }
+    .anchor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .anchor-title { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .freq-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .freq-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+    .freq-pill.top {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+    }
+    .matrix-table th {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .cell-hit {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .cell-pivot {
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-weight: 800;
+    }
+    .cell-skip {
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .med-note-box {
+      background: var(--indigo-bg);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       6. MANUAL, ROADMAP & MODAL
+       ========================================================================= */
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .manual-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .week-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th { background: var(--bg-card-soft); color: var(--text-muted); font-size: 12px; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: var(--bg-app);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 70;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎯</div>
+        <div>
+          <div class="brand-title">單選題盲解雷達訓練營 V2</div>
+          <div class="brand-sub">72題完整庫 · 排列順序專攻 · 深淺雙色護眼</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav class="nav-tabs" aria-label="主導覽">
+          <button class="nav-btn active" id="tab-dashboard" onclick="switchTab('dashboard')">📊 儀表板</button>
+          <button class="nav-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 實戰場</button>
+          <button class="nav-btn" id="tab-manual" onclick="switchTab('manual')">📚 8大圖鑑</button>
+          <button class="nav-btn" id="tab-roadmap" onclick="switchTab('roadmap')">📅 30天計畫</button>
+        </nav>
+
+        <!-- Topbar Dark/Light Theme Switcher -->
+        <div class="theme-seg" role="group" aria-label="深淺色主題切換">
+          <button class="theme-opt" data-theme-btn="light" onclick="setTheme('light')">☀️ 淺色</button>
+          <button class="theme-opt active" data-theme-btn="dark" onclick="setTheme('dark')">🌙 深色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view-section active">
+      <!-- Hero Card with Theme Switcher -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="hero-badge">V2 全新升級｜含排列順序＆組合題頻率透視矩陣</span>
+            <h1 class="hero-title">把「看不懂題目也能選對」練成條件反射</h1>
+            <p class="hero-sub">亂猜基準是 25%，透過 8 大出題結構雷達，將卡關題勝率穩定拉高到 65%～80%。</p>
+          </div>
+          <!-- Dashboard Hero Theme Switcher -->
+          <div class="theme-seg" role="group" aria-label="儀表板主題切換">
+            <button class="theme-opt" data-theme-btn="light" onclick="setTheme('light')">☀️ 淺色模式（白底）</button>
+            <button class="theme-opt active" data-theme-btn="dark" onclick="setTheme('dark')">🌙 深色模式（黑底）</button>
+          </div>
+        </div>
+
+        <!-- 7 Quick Start Buttons -->
+        <div class="quick-grid">
+          <button class="quick-btn highlight" onclick="startQuick('order_combo')">
+            <span class="quick-ico">🔢</span>
+            <div>
+              <div class="quick-t">專攻排列順序＆組合題 (18題)</div>
+              <div class="quick-s">首尾錨點＋樞紐編號＋頻率矩陣</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="startQuick('blackout')">
+            <span class="quick-ico">🕶️</span>
+            <div>
+              <div class="quick-t">全塗黑盲解挑戰 (15題)</div>
+              <div class="quick-s">自動遮蔽所有 [[專有名詞]]</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="startQuick('martian')">
+            <span class="quick-ico">👽</span>
+            <div>
+              <div class="quick-t">全火星文零知識特訓 (10題)</div>
+              <div class="quick-s">含敘述型＋排序型純骨架題</div>
+            </div>
+          </button>
+
+          <button class="quick-btn warn" onclick="startQuick('trap')">
+            <span class="quick-ico">⚠️</span>
+            <div>
+              <div class="quick-t">醫學防雷校準 (8題)</div>
+              <div class="quick-s">AI指紋＋反直覺醫學鐵律防踩雷</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="startQuick('random10')">
+            <span class="quick-ico">🚀</span>
+            <div>
+              <div class="quick-t">隨機綜合 10 題</div>
+              <div class="quick-s">優先抽取未做過與各類混合題</div>
+            </div>
+          </button>
+
+          <button class="quick-btn" onclick="startQuick('speed')">
+            <span class="quick-ico">⏱️</span>
+            <div>
+              <div class="quick-t">20 秒考場限時衝刺 (12題)</div>
+              <div class="quick-s">高壓倒數逼出直覺破題速度</div>
+            </div>
+          </button>
+
+          <button class="quick-btn danger" onclick="startQuick('wrong')">
+            <span class="quick-ico">❌</span>
+            <div>
+              <div class="quick-t">錯題急救本 (<span id="dash-wrong-cnt">0</span>題)</div>
+              <div class="quick-s">專刷曾答錯題目直到全清</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Key Stats -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label"><span>總作答進度</span><span>📚</span></div>
+          <div class="stat-val"><span id="st-solved">0</span><span style="font-size:13px;color:var(--text-muted)"> / 72</span></div>
+          <div class="bar-track"><div class="bar-fill" id="st-solved-bar" style="width:0%"></div></div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label"><span>整體盲解勝率</span><span>🎯</span></div>
+          <div class="stat-val" id="st-acc" style="color:var(--emerald)">--%</div>
+          <div class="stat-note">對比亂猜基準 25%</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label"><span>🔢 排序/組合勝率</span><span>📊</span></div>
+          <div class="stat-val" id="st-order-acc" style="color:var(--accent)">--%</div>
+          <div class="stat-note" id="st-order-sub">尚無排序/組合紀錄</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label"><span>🕶️ 塗黑模式勝率</span><span>⚡</span></div>
+          <div class="stat-val" id="st-black-acc" style="color:var(--violet)">--%</div>
+          <div class="stat-note" id="st-black-sub">尚無塗黑紀錄</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label"><span>目前連勝紀錄</span><span>🔥</span></div>
+          <div class="stat-val" id="st-streak" style="color:var(--amber)">0</div>
+          <div class="stat-note">最高紀錄：<span id="st-best-streak">0</span> 連對</div>
+        </div>
+      </div>
+
+      <!-- 8 Radar Mastery Bars -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h2 class="card-title">📡 8 大雷達熟練度分析</h2>
+            <p class="card-desc">分為「敘述題 4 大雷達」與「排序／組合題 4 大雷達」，點擊右側按鈕可單獨特訓</p>
+          </div>
+          <button class="btn-sm" onclick="drillWeakestRadar()">⚡ 一鍵特訓最弱雷達</button>
+        </div>
+
+        <div class="radar-cols">
+          <div>
+            <div class="radar-group-title">📝 敘述題 4 大雷達</div>
+            <div id="radar-narrative-list"></div>
+          </div>
+          <div>
+            <div class="radar-group-title">🔢 排序／組合題 4 大雷達</div>
+            <div id="radar-order-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Management -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h2 class="card-title">💾 學習進度備份與管理</h2>
+            <p class="card-desc">作答紀錄與深淺主題皆自動儲存於本機 localStorage，亦可匯出 JSON 備份換裝置使用。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn-sm" onclick="exportProgressJSON()">📥 匯出 JSON</button>
+            <button class="btn-sm" onclick="document.getElementById('import-file').click()">📤 匯入 JSON</button>
+            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgressJSON(event)" />
+            <button class="btn-sm" style="color:var(--rose);border-color:var(--rose-border)" onclick="openResetModal()">🗑️ 重置進度</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ARENA ==================== -->
+    <section id="view-quiz" class="view-section">
+      <!-- Top Control Panel -->
+      <div class="card quiz-controls">
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button class="toggle-pill" id="btn-blackout" onclick="toggleBlackout()">
+              <span>🕶️ 專有名詞塗黑</span>
+              <span class="pill-state" id="lbl-blackout">OFF</span>
+            </button>
+            <button class="toggle-pill" id="btn-speed" onclick="toggleSpeed()">
+              <span>⏱️ 20秒限時</span>
+              <span class="pill-state" id="lbl-speed">OFF</span>
+            </button>
+            <button class="btn-sm" onclick="toggleNavigator()">📋 題號盤 (<span id="nav-pos-text">1/72</span>)</button>
+          </div>
+          <div class="ctrl-group">
+            <span id="session-label" class="tag tag-accent">全部 72 題</span>
+            <button class="btn-sm" onclick="shuffleQueue()">🔀 洗牌</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row" style="padding-top:10px;border-top:1px solid var(--border);">
+          <div class="ctrl-group">
+            <select id="flt-cat" class="filter-select" onchange="applyFilters()">
+              <option value="all">📂 全部類別 (72題)</option>
+              <option value="A">類別 A｜敘述破綻＆防申訴語氣 (14題)</option>
+              <option value="B">類別 B｜對稱互斥＆要素交集 (12題)</option>
+              <option value="C">類別 C｜題幹開關＆三同選一異 (10題)</option>
+              <option value="D">類別 D｜🔢 排列順序題專攻 (12題)</option>
+              <option value="E">類別 E｜🔢 多項數字組合題 (6題)</option>
+              <option value="F">類別 F｜👽 全火星文零知識 (10題)</option>
+              <option value="G">類別 G｜⚠️ 醫學系／AI防雷校準 (8題)</option>
+            </select>
+
+            <select id="flt-tech" class="filter-select" onchange="applyFilters()">
+              <option value="all">📡 全部 8 大雷達</option>
+              <option value="tone">R1 語氣與極端詞雷達</option>
+              <option value="mirror">R2 對稱互斥鎖定</option>
+              <option value="overlap">R3 要素眾數交集</option>
+              <option value="stem_odd">R4 題幹開關＆三同選一異</option>
+              <option value="head_tail">R5 首尾錨點眾數法</option>
+              <option value="adj_swap">R6 相對順序＆相鄰對調</option>
+              <option value="scale_root">R7 字面尺標＆詞根前綴</option>
+              <option value="pivot_combo">R8 組合樞紐編號法</option>
+            </select>
+          </div>
+          <span style="font-size:11px;color:var(--text-muted)">快捷鍵：1-4 / A-D 選答 · B 塗黑 · Enter 下一題</span>
+        </div>
+
+        <!-- Collapsible Question Navigator -->
+        <div class="nav-drawer" id="nav-drawer">
+          <div class="nav-grid" id="nav-grid"></div>
+        </div>
+      </div>
+
+      <!-- Countdown Bar -->
+      <div class="timer-box" id="timer-box">
+        <div class="timer-head">
+          <span>⏱️ 考場直覺倒數</span>
+          <span id="timer-sec" style="color:var(--accent);font-family:monospace;">20.0s</span>
+        </div>
+        <div class="bar-track" style="height:8px;margin-top:0;">
+          <div class="bar-fill" id="timer-fill" style="width:100%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-row" id="q-tags"></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn-sm" id="btn-hint" onclick="toggleHint()">💡 答前雷達提示</button>
+            <button class="btn-sm" id="btn-reveal" style="display:none;color:var(--accent);border-color:var(--accent-border)" onclick="toggleReveal()">👁️ 對照原文</button>
+            <span id="q-id-lbl" style="font-size:12px;font-weight:800;color:var(--text-muted);font-family:monospace;">#01</span>
+          </div>
+        </div>
+
+        <div class="hint-box" id="hint-box"></div>
+        <div class="q-stem" id="q-stem"></div>
+        <div class="options-list" id="q-options"></div>
+
+        <div class="q-footer">
+          <button class="btn-ghost" id="btn-prev" onclick="prevQ()">← 上一題</button>
+          <button class="btn-primary" id="btn-next" onclick="nextQ()">下一題 →</button>
+        </div>
+      </div>
+
+      <!-- X-Ray Analysis Panel -->
+      <div class="xray-card" id="xray-card">
+        <div class="xray-banner" id="xray-banner"></div>
+        <div class="xray-body">
+          <div>
+            <div class="steps-title" style="margin-bottom:8px;">🔍 本題主打雷達與破綻高亮</div>
+            <div class="hl-list" id="xray-hls"></div>
+          </div>
+
+          <!-- Auto-generated Ordering / Combo Frequency Matrix -->
+          <div class="matrix-box" id="xray-matrix" style="display:none;"></div>
+
+          <div class="steps-box">
+            <div class="steps-title">🧠 3 步盲解推理路徑</div>
+            <ol class="steps-ol" id="xray-steps"></ol>
+          </div>
+
+          <div class="med-note-box">
+            <span style="font-size:18px;flex-shrink:0;">🩺</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:2px;">醫學系／AI 考場適用度提醒</div>
+              <div id="xray-med"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 8 RADAR CHEAT SHEET ==================== -->
+    <section id="view-manual" class="view-section">
+      <div class="card">
+        <h2 class="card-title">📚 8 大盲解雷達技巧圖鑑（敘述題 4 招 ＋ 排序/組合題 4 招）</h2>
+        <p class="card-desc">不靠通靈，專抓人類與 AI 編造 3 個錯誤選項時必然留下的結構指紋。</p>
+        <div class="manual-grid" id="manual-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">⚖️ 醫學系考場適用度與防雷邊界表</h2>
+        <p class="card-desc">核心鐵律：學科知識永遠排第一，盲解雷達是用在「卡關／看不懂／二選一」的第二層保險。</p>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>考題型態</th>
+                <th>雷達適用度</th>
+                <th>實戰操作建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>長句敘述題（關於 X 何者正確／錯誤）</strong></td>
+                <td><span class="tag" style="color:var(--emerald);border-color:var(--emerald-border)">極高 ★★★★★</span></td>
+                <td>優先掃描極端詞（一律、完全、必然）與防申訴緩衝詞（原則上、通常、可能）。</td>
+              </tr>
+              <tr>
+                <td><strong>排列順序題（1, 2, 3, 4 排序）</strong></td>
+                <td><span class="tag" style="color:var(--emerald);border-color:var(--emerald-border)">極高 ★★★★★</span></td>
+                <td>先看「首尾錨點眾數」常能直接刪 2 個選項，再抓字面尺標（Ultra/Semi/Micro）定勝負。</td>
+              </tr>
+              <tr>
+                <td><strong>多項數字組合題（1~6 挑正確組合）</strong></td>
+                <td><span class="tag" style="color:var(--emerald);border-color:var(--emerald-border)">極高 ★★★★★</span></td>
+                <td>完全跳過 4 個選項都有的編號！只看「出現 2 次的樞紐編號」，抓出 1 條極端詞直接秒殺。</td>
+              </tr>
+              <tr>
+                <td><strong>臨床情境＋保留條件（但 XX 完整）</strong></td>
+                <td><span class="tag tag-accent">高 ★★★★☆</span></td>
+                <td>把「看似多餘的前提句」圈起來，直接斬殺違背該前提的誘答。</td>
+              </tr>
+              <tr>
+                <td><strong>純短名詞對應／骨學跑台</strong></td>
+                <td><span class="tag" style="color:var(--rose);border-color:var(--rose-border)">極低 ★☆☆☆☆</span></td>
+                <td>沒有句子骨架，只能靠字根或平時記憶，勿浪費時間硬套技巧。</td>
+              </tr>
+              <tr>
+                <td><strong>醫學定義鐵律（如軟骨無血管）</strong></td>
+                <td><span class="tag tag-amber">小心反例 ⚠️</span></td>
+                <td>若你確定這是課本定義鐵律，即使出現「無／僅／完全」也是正解，切勿誤殺！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 30-DAY ROADMAP ==================== -->
+    <section id="view-roadmap" class="view-section">
+      <div class="card">
+        <h2 class="card-title">📅 30 天盲解能力養成計畫（4 週實戰路線圖）</h2>
+        <p class="card-desc">每天只需 10–15 分鐘，照週次推進並勾選完成目標，點按鈕即可直接進入對應題組。</p>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-card">
+      <div style="font-size:28px;margin-bottom:8px;">⚠️</div>
+      <h3 style="margin:0 0 6px;font-size:17px;">確定要重置所有訓練紀錄？</h3>
+      <p style="margin:0 0 18px;font-size:13.5px;color:var(--text-sub);">將會清空 72 題作答狀態、勝率統計與 30 天勾選紀錄，且無法復原。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn-ghost" onclick="closeResetModal()">取消</button>
+        <button class="btn-primary" style="background:var(--rose);" onclick="confirmReset()">確定清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 8 RADAR DEFINITIONS & ROADMAP DATA
+    // =========================================================================
+    const RADARS = {
+      tone:        { id:'tone', group:'narrative', icon:'⚖️', name:'語氣與極端詞雷達', en:'Hedging vs. Absolutes', desc:'問正確抓保守緩衝詞（原則上、通常、可能）；問錯誤反抓武斷極端詞（必然、完全、一律、僅限）。' },
+      mirror:      { id:'mirror', group:'narrative', icon:'🪞', name:'對稱互斥鎖定', en:'Mirror & Opposite Pair', desc:'兩個選項長得幾乎一樣只差反義詞時，正解常在其中二選一；若兩個走向極端相反，正解常在折衷項。' },
+      overlap:     { id:'overlap', group:'narrative', icon:'🧩', name:'要素眾數交集', en:'Component Overlap', desc:'多零件配對題中，出題者常複製母本正解各改一格。統計每格最高頻零件，交集處即為正解。' },
+      stem_odd:    { id:'stem_odd', group:'narrative', icon:'🔑', name:'題幹開關＆三同選一異', en:'Stem Trigger & Odd-One-Out', desc:'圈出題幹「看似多餘的前提（如但XX正常）」直接砍矛盾項；或抓 3 個同類項，唯一異類即答案。' },
+      head_tail:   { id:'head_tail', group:'order', icon:'⚓', name:'首尾錨點眾數法', en:'Head & Tail Anchor', desc:'排列順序題中，統計 4 個選項「開頭」與「結尾」出現最多次的編號，通常一秒就能刪掉 2 個選項！' },
+      adj_swap:    { id:'adj_swap', group:'order', icon:'🔀', name:'相對順序＆相鄰對調', en:'Pairwise & Adjacent Swap', desc:'出題者最愛把正解相鄰兩項對調當誘答。抓出「A 必在 B 之前」的單一相對關係，就能鎖定正確排序。' },
+      scale_root:  { id:'scale_root', group:'order', icon:'📏', name:'字面尺標＆詞根前綴', en:'Scale Prefix & Roots', desc:'善用 Ultra-/Semi-/Micro-/Macro-、初/次/末、淺/中/深 等字面尺標，就算不懂專業定義也能排大小。' },
+      pivot_combo: { id:'pivot_combo', group:'order', icon:'🎯', name:'組合樞紐編號法', en:'Pivot Item Elimination', desc:'1~6 組合題中，4 個選項都有的編號直接跳過不看！專打「只出現 2 次的樞紐編號」，驗 1 條就結束。' }
+    };
+
+    const ROADMAP_WEEKS = [
+      { id:'w1', title:'Week 1 (Day 1–7)', sub:'敘述題基礎：語氣與極端詞', goal:'每天 10 題類別 A，3 秒內掃出極端詞與防申訴緩衝詞。', action:()=>launchCategory('A') },
+      { id:'w2', title:'Week 2 (Day 8–14)', sub:'對稱互斥 ＋ 排序首尾錨點', goal:'切換類別 B 與類別 D，練習看穿母本交集與首尾錨點。', action:()=>startQuick('order_combo') },
+      { id:'w3', title:'Week 3 (Day 15–21)', sub:'組合樞紐項 ＋ 全塗黑／火星文', goal:'全程開啟 🕶️ 塗黑模式刷類別 E 與 F，逼大腦純看結構。', action:()=>startQuick('martian') },
+      { id:'w4', title:'Week 4 (Day 22–30)', sub:'20秒限時壓力 ＋ 醫學防雷校準', goal:'開啟限時模式並刷完類別 G，學會何時信雷達、何時停手。', action:()=>startQuick('trap') }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE 72-QUESTION BANK (VERIFIED ANSWERS 0=A, 1=B, 2=C, 3=D)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== 類別 A：敘述破綻＆防申訴語氣題 (14題: Q1-Q14) ====================
+      {
+        id:1, cat:'A', tech:'tone', lang:'zh', domain:'行政法', isTrapCalibration:false,
+        hint:'先看題目問「正確」，再掃描哪個選項帶有「原則上、但…不在此限」的防申訴緩衝語氣。',
+        stem:'依我國行政法原則，關於 [[違法行政處分之撤銷]]，下列敘述何者【正確】？',
+        options:[
+          '法定救濟期間經過後，原處分機關即不得再依職權撤銷，僅能由法院處理。',
+          '法定救濟期間經過後，原處分機關或其上級機關原則上得依職權為全部或一部之撤銷，但符合特定信賴保護要件時，不在此限。',
+          '違法行政處分經確認後，無論是否涉及信賴利益，行政機關均應一律立即全部撤銷。',
+          '違法行政處分僅得由上級機關撤銷，原處分機關自身完全無撤銷權限。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「原則上、全部或一部、但…不在此限」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「僅能」、C「無論…一律立即全部」、D「僅得…完全無」'}
+        ],
+        steps:[
+          '題目問【正確】，先排除把話說死的選項：A、C、D 充滿「僅能、一律、完全無」。',
+          'B 語氣最謹慎，留有「原則上」與「但…不在此限」的法條防申訴結構。',
+          '直接鎖定 B。'
+        ],
+        medNote:'醫學法規、公衛與臨床指引題最愛在正解加「原則上、多數情況下、但…除外」。'
+      },
+      {
+        id:2, cat:'A', tech:'tone', lang:'zh', domain:'計算機網路', isTrapCalibration:false,
+        hint:'注意題目問的是【錯誤】！雷達要反轉，專抓最誇張、最武斷的選項。',
+        stem:'關於電腦網路傳輸層的 [[TCP 協定]]，下列敘述何者【錯誤】？',
+        options:[
+          '傳送資料前通常會先透過 [[三向交握]] 程序來建立連線。',
+          '具備 [[流量控制]] 與 [[壅塞控制]] 機制，可依網路狀況動態調整速率。',
+          '相較於 [[UDP]]，標頭開銷較大，但在多數重視資料完整性的應用中較常採用。',
+          '因內建確認與重傳機制，故能完全避免網路壅塞發生，並確保所有封包在零延遲下送達。'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🔑 反向極性', text:'問【錯誤】→ 抓最武斷誇張的紅燈選項'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 連發「完全避免、確保所有、零延遲」'}
+        ],
+        steps:[
+          '先看題尾：問【錯誤】。',
+          'A「通常」、B「可依狀況」、C「多數較常」都是安全敘述。',
+          '只有 D 誇口「完全避免、零延遲」，直接選 D。'
+        ],
+        medNote:'組織學與生理學問「何者錯誤」時，看到「完全不會、必然皆為、零影響」幾乎就是答案。'
+      },
+      {
+        id:3, cat:'A', tech:'tone', lang:'en', domain:'心理學', isTrapCalibration:false,
+        hint:'題目問 INCORRECT，找出含有 infinite / never 等絕對字眼的選項。',
+        stem:'Regarding [[human working memory]], which of the following statements is【INCORRECT】?',
+        options:[
+          'It generally holds a limited amount of information for brief periods.',
+          'Chunking strategies may help expand the effective amount of retained items.',
+          'It typically interacts with long-term memory during complex problem solving.',
+          'It possesses an infinite capacity and never suffers from distraction or decay.'
+        ],
+        answer:3,
+        highlights:[
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 含 infinite capacity / never suffers'},
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'A (generally), B (may), C (typically)'}
+        ],
+        steps:[
+          '確認題目問 INCORRECT。',
+          'A、B、C 全用保守緩衝詞保護。',
+          '只有 D 寫 infinite（無限）與 never（從不），直接選 D。'
+        ],
+        medNote:'英文醫學題問 EXCEPT / FALSE 時，優先掃描 always / never / all / none / exclusively。'
+      },
+      {
+        id:4, cat:'A', tech:'tone', lang:'zh', domain:'民法', isTrapCalibration:false,
+        hint:'問【正確】，刪除「絕對、一律、永遠」這類不留餘地的選項。',
+        stem:'關於民法上 [[誠實信用原則]] 與 [[權利濫用禁止]] 的適用，下列何者【正確】？',
+        options:[
+          '僅適用於商事契約，一般民眾之日常交易完全不受其拘束。',
+          '行使權利、履行義務，原則上應依誠實及信用方法，且不得以損害他人為主要目的。',
+          '只要行為人擁有形式上之所有權，無論造成鄰居多大損害，法律一律絕對保護。',
+          '法院在任何情況下皆不得依職權斟酌當事人是否違反誠信原則。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「原則上、主要目的」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「僅適用/完全不受」、C「無論/一律絕對」、D「任何情況皆不得」'}
+        ],
+        steps:[
+          '題目問【正確】。',
+          'A、C、D 全部踩中極端絕對詞地雷。',
+          'B 語氣平衡且精準，選 B。'
+        ],
+        medNote:'出題老師改寫課本造假選項時，最愛把「原則上」改成「一律絕對」。'
+      },
+      {
+        id:5, cat:'A', tech:'tone', lang:'en', domain:'經濟學', isTrapCalibration:false,
+        hint:'問 MOST ACCURATE，尋找 tend to / often 等溫和科學口吻。',
+        stem:'Which statement about [[price elasticity of demand]] is【MOST ACCURATE】?',
+        options:[
+          'All consumer goods always exhibit identical elasticity across every income bracket.',
+          'Goods with close substitutes tend to have more elastic demand over the long run.',
+          'Raising prices will strictly guarantee higher total revenue for every firm without exception.',
+          'Elasticity never changes regardless of time horizon or availability of alternatives.'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 使用 tend to / over the long run'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A (All/always/every), C (strictly/without exception), D (never/regardless)'}
+        ],
+        steps:[
+          'A、C、D 各自踩滿極端詞（All, strictly, without exception, never）。',
+          '只有 B 用 tend to（傾向於），符合經濟學敘述口吻。',
+          '選 B。'
+        ],
+        medNote:'英文題看到 MOST ACCURATE / MOST LIKELY，語氣最留餘地的選項勝率最高。'
+      },
+      {
+        id:6, cat:'A', tech:'tone', lang:'zh', domain:'管理學', isTrapCalibration:false,
+        hint:'問【正確】，尋找「有助於、通常、視情境調整」這類管理學標準正解語氣。',
+        stem:'在組織行為學中，關於 [[領導風格]] 與團隊績效之關係，下列何者【正確】？',
+        options:[
+          '單一威權式領導在所有產業與任何危機下皆能必然創造最高績效。',
+          '有效的領導風格通常需視任務結構、部屬成熟度與組織情境彈性調整。',
+          '放任式領導永遠不會導致團隊溝通失靈或目標偏移。',
+          '領導者的溝通能力與團隊向心力完全無關，僅取決於薪資高低。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「通常需視…彈性調整」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「所有/任何/必然」、C「永遠不會」、D「完全無關/僅取決」'}
+        ],
+        steps:[
+          'A、C、D 全都把複雜現象簡化成 100% 絕對。',
+          'B 指出「通常需視情境彈性調整」，標準防申訴正解，選 B。'
+        ],
+        medNote:'臨床決策與衛教題也常出現「需視病患年齡、共病與個別狀況調整」，幾乎必中。'
+      },
+      {
+        id:7, cat:'A', tech:'tone', lang:'zh', domain:'資工/AI', isTrapCalibration:false,
+        hint:'問【正確】，注意「通常有助於降低風險」vs.「必定完全根除」。',
+        stem:'在機器學習模型訓練中，關於 [[過度擬合 (Overfitting)]] 的處理，下列何者【正確】？',
+        options:[
+          '不斷增加模型參數量必定能完全根除過度擬合問題。',
+          '透過適當的正則化、增加訓練資料或提早停止，通常有助於降低過度擬合風險。',
+          '只要將學習率設為零，模型便能永遠達到 100% 測試集準確率。',
+          '過度擬合僅會發生在影像辨識，絕不會出現在文字或表格資料中。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「適當的、通常有助於降低風險」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「必定完全根除」、C「永遠100%」、D「僅會…絕不會」'}
+        ],
+        steps:[
+          'A、C、D 都犯了過度絕對的毛病。',
+          'B 語氣最穩健務實，選 B。'
+        ],
+        medNote:'公衛流病與藥理題裡，「有助於降低風險」永遠比「完全根除／100%預防」安全。'
+      },
+      {
+        id:8, cat:'A', tech:'tone', lang:'en', domain:'管理學', isTrapCalibration:false,
+        hint:'問 INCORRECT，抓出 completely eliminates 與 never requires。',
+        stem:'Regarding [[Agile software project management]], which statement is【INCORRECT】?',
+        options:[
+          'It generally emphasizes iterative delivery and frequent stakeholder feedback.',
+          'Short sprints may help teams adapt more quickly to changing requirements.',
+          'Daily stand-ups are typically used to surface blockers and align priorities.',
+          'It completely eliminates the need for any technical design and never requires testing.'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🔑 反向極性', text:'問 INCORRECT → 反抓極端詞'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 含 completely eliminates / any / never requires'}
+        ],
+        steps:[
+          'A (generally)、B (may)、C (typically) 語氣一致保守。',
+          'D 寫「完全消除任何設計且從不需測試」，直接選 D。'
+        ],
+        medNote:'三個緩衝詞配一個極端詞，問錯誤時幾乎 100% 命中。'
+      },
+      {
+        id:9, cat:'A', tech:'tone', lang:'zh', domain:'經濟學', isTrapCalibration:false,
+        hint:'問【錯誤】，掃描哪個選項聲稱「毫無例外、永遠不會」。',
+        stem:'關於 [[市場失靈 (Market Failure)]] 與政府干預，下列敘述何者【錯誤】？',
+        options:[
+          '當存在外部性或資訊不對稱時，自由市場可能無法達成資源最有效率配置。',
+          '公共財因具備非排他性與非敵對性，往往容易產生搭便車現象。',
+          '政府課徵皮古稅或提供補貼，有時有助於矯正外部成本或效益。',
+          '只要政府介入管制價格，必然能毫無例外地消除所有無謂損失，且永遠不會產生政府失靈。'
+        ],
+        answer:3,
+        highlights:[
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 含「必然、毫無例外、所有、永遠不會」'}
+        ],
+        steps:[
+          'A「可能無法」、B「往往容易」、C「有時有助於」全帶緩衝詞。',
+          'D 連發四個極端詞，問【錯誤】直接選 D。'
+        ],
+        medNote:'當三個選項都在用「可能／往往／有時」，唯一把話說死的選項就是送分題。'
+      },
+      {
+        id:10, cat:'A', tech:'tone', lang:'zh', domain:'心理學', isTrapCalibration:false,
+        hint:'問【正確】，注意「可能受到…影響」vs.「完全不受、百分之百準確」。',
+        stem:'關於 [[目擊者記憶 (Eyewitness Memory)]] 的研究結果，下列何者【正確】？',
+        options:[
+          '人類大腦如同高畫質錄影機，目擊者回憶永遠百分之百準確無誤。',
+          '目擊者的記憶可能受到事後誘導性提問或錯誤資訊影響而產生扭曲。',
+          '只要目擊者表現出高度自信，其證詞必定完全真實，絕無記錯可能。',
+          '壓力與情緒波動完全不會干擾目擊者對犯罪現場細節的編碼。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「可能受到…影響」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「永遠100%」、C「必定完全/絕無」、D「完全不會」'}
+        ],
+        steps:[
+          '題目問【正確】，A、C、D 全是絕對詞。',
+          'B 用「可能受到影響」，直接選 B。'
+        ],
+        medNote:'神經科學與精神醫學題中，涉及記憶與認知的敘述極少用「永遠 100%」。'
+      },
+      {
+        id:11, cat:'A', tech:'tone', lang:'en', domain:'資工/AI', isTrapCalibration:false,
+        hint:'問 TRUE，抓出 generally / often，砍掉 always / completely / strictly。',
+        stem:'Which of the following statements about [[public-key cryptography]] is【TRUE】?',
+        options:[
+          'It always runs faster than symmetric encryption for gigabyte-scale video streams.',
+          'It completely removes the need for protecting private keys on user devices.',
+          'It generally uses a mathematically linked key pair and is often combined with symmetric keys for efficiency.',
+          'It strictly prohibits digital signatures from being verified by third parties.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'C 含 generally / often'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A (always), B (completely), D (strictly prohibits)'}
+        ],
+        steps:[
+          '問 TRUE，A/B/D 皆為武斷絕對句。',
+          'C 不但語氣保守（generally, often），資訊完整度也最高，選 C。'
+        ],
+        medNote:'資訊完整度＋保守語氣雙重疊加，是 AI 與教授出題最穩的指紋。'
+      },
+      {
+        id:12, cat:'A', tech:'tone', lang:'zh', domain:'行政法', isTrapCalibration:false,
+        hint:'問【錯誤】，抓出「無論情節輕重一律、完全免除」。',
+        stem:'關於行政程序法中的 [[正當法律程序]] 與 [[陳述意見]]，下列何者【錯誤】？',
+        options:[
+          '行政機關作成限制或剝奪人民自由或權利之行政處分前，原則上應給予相對人陳述意見之機會。',
+          '若遇情況急迫、如給予陳述意見機會顯然違背公益時，法律允許例外得不給予陳述意見。',
+          '聽證程序通常適用於影響重大或法律明文規定之行政行為。',
+          '行政機關只要基於效率考量，無論處分影響多重大，一律得完全免除通知與陳述意見程序。'
+        ],
+        answer:3,
+        highlights:[
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 含「無論多重大、一律得完全免除」'}
+        ],
+        steps:[
+          'A「原則上」、B「例外得不給予」、C「通常適用」皆展現法條嚴謹度。',
+          'D 寫「無論…一律完全免除」，明顯違背法治原則，選 D。'
+        ],
+        medNote:'看到「無論…一律完全」這種四字連招，問錯誤時幾乎必中。'
+      },
+      {
+        id:13, cat:'A', tech:'tone', lang:'zh', domain:'民法', isTrapCalibration:false,
+        hint:'問【正確】，注意「原則上應負…但符合特定條件得減輕或免除」。',
+        stem:'關於 [[不可抗力]] 對契約債務不履行責任的影響，下列何者【正確】？',
+        options:[
+          '只要發生任何輕微氣候變化，債務人一律永久免除所有金錢給付義務。',
+          '若給付不能係因不可歸責於債務人之事由所致，債務人原則上免給付義務。',
+          '即使發生毀滅性地震導致標的物滅失，債務人仍必然須負懲罰性賠償責任。',
+          '契約雙方完全不得於契約中事先約定不可抗力條款之通知方式。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'B 含「若…不可歸責…原則上」'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A「任何/一律永久」、C「必然須負」、D「完全不得」'}
+        ],
+        steps:[
+          'A、C、D 全部太武斷。',
+          'B 具備標準條件子句與「原則上」，選 B。'
+        ],
+        medNote:'醫療糾紛與倫理考題也常考「不可歸責於醫師之事由」，語氣結構完全相同。'
+      },
+      {
+        id:14, cat:'A', tech:'tone', lang:'en', domain:'心理學', isTrapCalibration:false,
+        hint:'問 INCORRECT，找出 solely / 100% / never。',
+        stem:'Which statement regarding [[cognitive behavioral therapy (CBT)]] is【INCORRECT】?',
+        options:[
+          'It generally focuses on identifying and reframing unhelpful thought patterns.',
+          'Homework assignments between sessions are often used to reinforce new skills.',
+          'It may be combined with pharmacotherapy depending on symptom severity.',
+          'It guarantees a 100% permanent cure after a single session and never requires patient participation.'
+        ],
+        answer:3,
+        highlights:[
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 含 guarantees 100% permanent / single session / never'}
+        ],
+        steps:[
+          'A (generally)、B (often)、C (may) 全部語氣溫和。',
+          'D 保證單次 100% 永久治癒且不需病患參與，直接選 D。'
+        ],
+        medNote:'精神科與臨床治療題絕不會出現「100% 永久治癒且不需配合」。'
+      },
+
+      // ==================== 類別 B：對稱互斥＆要素眾數交集題 (12題: Q15-Q26) ====================
+      {
+        id:15, cat:'B', tech:'overlap', lang:'zh', domain:'總體經濟', isTrapCalibration:false,
+        hint:'把每個選項拆成 3 個零件，分別統計哪個詞出現 3 次！',
+        stem:'在凱因斯 [[IS-LM 模型]] 下，若中央銀行採取擴張性貨幣政策，對市場均衡最可能的影響為何？',
+        options:[
+          '[[IS 曲線]] 右移，均衡利率下降，均衡產出增加',
+          '[[LM 曲線]] 右移，均衡利率上升，均衡產出減少',
+          '[[LM 曲線]] 右移，均衡利率下降，均衡產出增加',
+          '[[LM 曲線]] 左移，均衡利率下降，均衡產出增加'
+        ],
+        answer:2,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'LM曲線(3次) ∩ 右移(3次) ∩ 利率下降+產出增加(3次) ＝ C'}
+        ],
+        steps:[
+          '拆成 3 欄統計：第 1 欄 LM 曲線出現 3 次；第 2 欄右移出現 3 次。',
+          '第 3 欄「利率下降、產出增加」出現 3 次。',
+          '三個高頻零件交集在 C，完全不需懂總經即可秒殺！'
+        ],
+        medNote:'解剖三聯配對（構造－神經－動作）與生理上下箭頭題最常出現這種母本改一格的指紋。'
+      },
+      {
+        id:16, cat:'B', tech:'overlap', lang:'zh', domain:'物理/半導體', isTrapCalibration:false,
+        hint:'將三組欄位直向對齊，找出同時命中三個「3次眾數」的母本選項。',
+        stem:'關於 [[N 型半導體]] 的物理特性，下列哪一組配對最為正確？',
+        options:[
+          '摻雜 [[五價元素]]，多數載子為 [[電子]]，費米能階靠近 [[導帶]]',
+          '摻雜 [[三價元素]]，多數載子為 [[電子]]，費米能階靠近 [[導帶]]',
+          '摻雜 [[五價元素]]，多數載子為 [[電洞]]，費米能階靠近 [[導帶]]',
+          '摻雜 [[五價元素]]，多數載子為 [[電子]]，費米能階靠近 [[價帶]]'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'五價元素(3) ∩ 電子(3) ∩ 導帶(3) ＝ A'}
+        ],
+        steps:[
+          '直向統計：五價元素(A/C/D)、電子(A/B/D)、導帶(A/B/C)。',
+          'B、C、D 各自只改了一個零件，母本正解就是 A。'
+        ],
+        medNote:'看到四個選項字數與逗號完全對齊，第一時間啟動「要素眾數交集」。'
+      },
+      {
+        id:17, cat:'B', tech:'overlap', lang:'en', domain:'計算機網路', isTrapCalibration:false,
+        hint:'排成三欄矩陣，統計每欄出現 3 次的英文詞。',
+        stem:'Which combination accurately characterizes the [[UDP protocol]] in computer networking?',
+        options:[
+          '[[Connection-oriented]], [[unreliable delivery]], [[low header overhead]]',
+          '[[Connectionless]], [[reliable delivery]], [[low header overhead]]',
+          '[[Connectionless]], [[unreliable delivery]], [[high header overhead]]',
+          '[[Connectionless]], [[unreliable delivery]], [[low header overhead]]'
+        ],
+        answer:3,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'Connectionless(3) ∩ unreliable(3) ∩ low overhead(3) ＝ D'}
+        ],
+        steps:[
+          '第 1 欄 Connectionless(3次)、第 2 欄 unreliable delivery(3次)、第 3 欄 low header overhead(3次)。',
+          '三欄交集唯一對應 D。'
+        ],
+        medNote:'英文醫學比較表考題極常把正確那一列複製 3 次、各改 1 格當誘答。'
+      },
+      {
+        id:18, cat:'B', tech:'overlap', lang:'zh', domain:'財務管理', isTrapCalibration:false,
+        hint:'不管會計名詞，直接數「較低／較高」在每個位置出現的次數！',
+        stem:'在物價持續上漲期間，相較於後進先出法，企業採用 [[先進先出法 (FIFO)]] 會造成何種報表結果？',
+        options:[
+          '[[銷貨成本]] 較高，[[期末存貨]] 較高，[[淨利]] 較高',
+          '[[銷貨成本]] 較低，[[期末存貨]] 較低，[[淨利]] 較高',
+          '[[銷貨成本]] 較低，[[期末存貨]] 較高，[[淨利]] 較低',
+          '[[銷貨成本]] 較低，[[期末存貨]] 較高，[[淨利]] 較高'
+        ],
+        answer:3,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'較低(3) ∩ 較高(3) ∩ 較高(3) ＝ D'}
+        ],
+        steps:[
+          '第 1 格「較低」出現 3 次；第 2 格「較高」出現 3 次；第 3 格「較高」出現 3 次。',
+          '完全符合「低、高、高」的只有 D。'
+        ],
+        medNote:'內分泌與腎臟生理常考「三指標高低組合（如血鈉/血鉀/pH）」，這招非常管用。'
+      },
+      {
+        id:19, cat:'B', tech:'overlap', lang:'en', domain:'作業系統', isTrapCalibration:false,
+        hint:'四個條件清單裡，把只出現一次的孤立怪詞刪掉！',
+        stem:'According to [[Coffman conditions]], a system [[deadlock]] requires which four simultaneous conditions?',
+        options:[
+          '[[Mutual exclusion]], [[hold and wait]], [[no preemption]], and [[circular wait]]',
+          '[[Mutual exclusion]], [[hold and wait]], [[preemptive priority]], and [[circular wait]]',
+          '[[Mutual exclusion]], [[dynamic paging]], [[no preemption]], and [[circular wait]]',
+          '[[Mutual exclusion]], [[hold and wait]], [[no preemption]], and [[linear queue]]'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'🧩 孤立詞剔除', text:'B(preemptive priority)、C(dynamic paging)、D(linear queue) 皆只出現 1 次'}
+        ],
+        steps:[
+          'Mutual exclusion(4)、hold and wait(3)、no preemption(3)、circular wait(3)。',
+          '唯一沒有夾帶冷門孤立詞的是 A。'
+        ],
+        medNote:'考「某症候群四聯徵」或「四個解剖邊界」時，先剔除只出現一次的孤立項。'
+      },
+      {
+        id:20, cat:'B', tech:'overlap', lang:'zh', domain:'化學', isTrapCalibration:false,
+        hint:'觀察吸熱/放熱、焓變正負與溫度變化三欄的出現頻率。',
+        stem:'在定壓條件下進行 [[典型放熱反應]] 時，下列熱力學敘述組合何者正確？',
+        options:[
+          '[[ΔH < 0]]，系統向外界 [[釋放熱量]]，周圍環境溫度通常 [[上升]]',
+          '[[ΔH > 0]]，系統向外界 [[釋放熱量]]，周圍環境溫度通常 [[上升]]',
+          '[[ΔH < 0]]，系統向外界 [[吸收熱量]]，周圍環境溫度通常 [[上升]]',
+          '[[ΔH < 0]]，系統向外界 [[釋放熱量]]，周圍環境溫度通常 [[下降]]'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'ΔH<0 (3) ∩ 釋放熱量(3) ∩ 上升(3) ＝ A'}
+        ],
+        steps:[
+          '三欄眾數分別為：ΔH < 0 (3次)、釋放熱量 (3次)、上升 (3次)。',
+          '交集點在 A。'
+        ],
+        medNote:'生化考代謝路徑的 ΔG 與吸放能配對時，同樣可直接掃描三欄交集。'
+      },
+      {
+        id:21, cat:'B', tech:'mirror', lang:'zh', domain:'總體經濟', isTrapCalibration:false,
+        hint:'先刪掉誇張的 C、D，再鎖定句型完全對稱的 A、B 雙胞胎！',
+        stem:'若本國貨幣短期內大幅 [[升值]]，在其他條件不變下，對貿易收支最可能產生何種影響？',
+        options:[
+          '本國出口商品在外幣計價下變貴，導致出口減少、進口增加',
+          '本國出口商品在外幣計價下變便宜，導致出口增加、進口減少',
+          '本國中央銀行將自動廢除所有外匯存底制度',
+          '本國國內失業率將立刻歸零且不再波動'
+        ],
+        answer:0,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'A 與 B 句型全同、方向相反 → 鎖定二選一'},
+          {type:'extreme', label:'🚨 陪跑淘汰', text:'C「廢除所有」、D「立刻歸零」'}
+        ],
+        steps:[
+          'C、D 語氣極端誇張直接淘汰。',
+          '鎖定對稱雙胞胎 A 與 B：本國錢變貴（升值），外國人買我們東西就變貴 → 出口減少，選 A。'
+        ],
+        medNote:'看到對稱雙胞胎先把另外兩個選項劃掉，勝率瞬間從 25% 翻倍到 50%。'
+      },
+      {
+        id:22, cat:'B', tech:'mirror', lang:'en', domain:'財務管理', isTrapCalibration:false,
+        hint:'C、D 為誇張陪跑項，鎖定 A (lower) 與 B (higher) 對稱雙胞胎。',
+        stem:'When a corporate bond is issued at a [[discount]], how does its [[coupon rate]] compare to the [[market interest rate]]?',
+        options:[
+          'The coupon rate is lower than the prevailing market interest rate.',
+          'The coupon rate is higher than the prevailing market interest rate.',
+          'The bond carries no maturity date and never repays principal.',
+          'The issuer is legally prohibited from paying any periodic interest.'
+        ],
+        answer:0,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'A (lower than) vs. B (higher than)'},
+          {type:'extreme', label:'🚨 陪跑淘汰', text:'C (never), D (prohibited from any)'}
+        ],
+        steps:[
+          '刪掉極端陪跑項 C 與 D。',
+          '鎖定 A vs. B：債券要打折（discount）才賣得出去，代表它給的票面利率比市場「低」，選 A。'
+        ],
+        medNote:'二選一時結合一個簡單生活直覺，正確率極高。'
+      },
+      {
+        id:23, cat:'B', tech:'mirror', lang:'zh', domain:'作業系統', isTrapCalibration:false,
+        hint:'A 與 B 走向兩個極端相反（一律全載入 vs. 完全不需），答案藏在折衷項 C！',
+        stem:'關於現代作業系統的 [[虛擬記憶體 (Virtual Memory)]] 機制，下列敘述何者正確？',
+        options:[
+          '執行程式前必須將整個程式 100% 一次載入實體主記憶體，否則絕對無法啟動。',
+          '系統完全不需要實體主記憶體，所有運算一律直接於硬碟磁區執行。',
+          '系統可僅將目前需要的頁面載入實體記憶體，並在發生缺頁中斷時動態置換。',
+          '虛擬記憶體僅能用於單核心處理器，多核心架構下完全失效。'
+        ],
+        answer:2,
+        highlights:[
+          {type:'mirror', label:'🪞 兩極端互斥', text:'A（100%一次載入）vs. B（完全不需實體記憶體）'},
+          {type:'hedge', label:'🛡️ 折衷正解', text:'C 位於兩極端中間且帶「可僅將…動態置換」'}
+        ],
+        steps:[
+          'A 與 B 各自走極端，D 踩「僅能…完全失效」地雷。',
+          '唯一站在中間平衡點的折衷項是 C。'
+        ],
+        medNote:'兩個極端對立項夾著一個折衷條件項時，折衷項幾乎穩中。'
+      },
+      {
+        id:24, cat:'B', tech:'mirror', lang:'en', domain:'物理/半導體', isTrapCalibration:false,
+        hint:'先刪極端項 A、B，再檢查對稱項 C、D 後半句有沒有偷藏極端詞！',
+        stem:'How does increasing temperature typically affect the electrical [[conductivity]] of an intrinsic [[silicon semiconductor]]?',
+        options:[
+          'It always drops to absolute zero regardless of thermal energy.',
+          'It remains strictly constant at all temperatures above freezing.',
+          'It generally increases as more charge carriers are thermally excited.',
+          'It generally decreases as lattice vibrations completely halt electron flow.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'C (generally increases) vs. D (generally decreases)'},
+          {type:'extreme', label:'🚨 隱藏破綻', text:'D 後半句偷藏 completely halt（完全停止）'}
+        ],
+        steps:[
+          'A (always)、B (strictly constant) 先淘汰。',
+          '對比雙胞胎 C 與 D：D 後半句露出「completely halt」的極端詞破綻，直接選 C。'
+        ],
+        medNote:'對稱雙胞胎二選一時，疊加「語氣雷達」掃描後半句常能一擊破題。'
+      },
+      {
+        id:25, cat:'B', tech:'mirror', lang:'zh', domain:'化學', isTrapCalibration:false,
+        hint:'A 與 B 精準互換「失去電子」與「獲得電子」，用字面「還原＝拿回來」秒判！',
+        stem:'在 [[氧化還原反應]] 中，關於氧化劑與還原劑的電子轉移，下列何者正確？',
+        options:[
+          '氧化劑在反應中獲得電子並自身被還原；還原劑失去電子並自身被氧化。',
+          '氧化劑在反應中失去電子並自身被氧化；還原劑獲得電子並自身被還原。',
+          '氧化還原反應中絕對不會發生任何電子轉移或氧化數改變。',
+          '所有氧化還原反應都必須在純氧氣體中進行，水溶液內完全無法發生。'
+        ],
+        answer:0,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'A 與 B 精準對調「獲得／失去」'},
+          {type:'extreme', label:'🚨 陪跑淘汰', text:'C「絕對不會」、D「所有都必須／完全無法」'}
+        ],
+        steps:[
+          '淘汰極端項 C 與 D，鎖定 A 與 B。',
+          '氧化劑讓別人氧化（搶走別人的電子＝自己獲得電子被還原），選 A。'
+        ],
+        medNote:'解剖考「A 位於 B 前方 vs. B 位於 A 前方」也是同一招：先鎖定雙胞胎再專心判一次。'
+      },
+      {
+        id:26, cat:'B', tech:'mirror', lang:'zh', domain:'計算機網路', isTrapCalibration:false,
+        hint:'A 與 B 互換「公鑰加密/私鑰解密」與「私鑰加密/公鑰解密」，想清楚「寄密信給別人」要用誰的鎖！',
+        stem:'在非對稱加密中，若甲想傳送一份【只有乙能解開閱讀的機密檔案】給乙，應如何操作？',
+        options:[
+          '甲使用乙的公鑰加密，乙收到後使用乙自己的私鑰解密。',
+          '甲使用乙的私鑰加密，乙收到後使用甲的公鑰解密。',
+          '甲完全不需加密，直接將私鑰公開張貼於網站首頁即可確保絕對安全。',
+          '所有網路檔案皆只能以明文傳送，無法透過金鑰進行加密。'
+        ],
+        answer:0,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'A 與 B 互換公鑰與私鑰'},
+          {type:'trigger', label:'🔑 常識邏輯', text:'乙的私鑰只有乙有，甲不可能拿到乙的私鑰（刪 B）'}
+        ],
+        steps:[
+          '刪掉荒謬的 C、D，鎖定 A 與 B。',
+          'B 說「甲使用乙的私鑰」，既然叫私鑰，甲根本拿不到！直接選 A。'
+        ],
+        medNote:'鎖定對稱雙胞胎後，找一個邏輯矛盾點就能 100% 穩拿。'
+      },
+
+      // ==================== 類別 C：題幹多餘條件開關＆三同選一異 (10題: Q27-Q36) ====================
+      {
+        id:27, cat:'C', tech:'stem_odd', lang:'zh', domain:'計算機網路', isTrapCalibration:false,
+        hint:'圈出題幹已確認「正常」的兩項元件，把怪罪這兩項的選項全殺掉！',
+        stem:'某公司無法開啟網頁，經工程師確認【實體網路線完好且 [[DNS 伺服器]] 解析完全正常】，則最可能的故障點為何？',
+        options:[
+          '員工電腦的實體網路線接頭鬆脫導致斷線。',
+          '[[DNS 伺服器]] 當機，無法將網域名稱轉為 IP。',
+          '企業 [[防火牆]] 的 443 埠連線規則設定錯誤，阻擋了 HTTPS 封包。',
+          '因 [[DNS]] 無法解析，連帶造成實體光纖熔斷。'
+        ],
+        answer:2,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹排除開關', text:'已確認「實體線完好」與「DNS正常」→ A、B、D 全數直接矛盾！'}
+        ],
+        steps:[
+          '圈出題幹的免費排除券：實體線完好、DNS 正常。',
+          'A 怪實體線、B 怪 DNS、D 兩個都怪，全部出局。',
+          '唯一不矛盾的只剩 C。'
+        ],
+        medNote:'解剖期末考第 4、13、22 題「但視管完整／但耳顳神經完整／但前庭完整」就是一模一樣的開關！'
+      },
+      {
+        id:28, cat:'C', tech:'stem_odd', lang:'en', domain:'總體經濟', isTrapCalibration:false,
+        hint:'抓住題幹的 assuming zero international trade 與 fixed tax rates！',
+        stem:'In a closed economy model 【assuming zero international trade and fixed tax rates】, a rise in [[aggregate demand]] is most likely driven by:',
+        options:[
+          'A sudden surge in [[foreign export orders]] from overseas partners.',
+          'An immediate cut in [[corporate income tax rates]] by congress.',
+          'An increase in [[domestic private investment]] or government spending.',
+          'A sharp decline in [[import tariffs]] on foreign automobiles.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹排除開關', text:'zero international trade 殺 A/D；fixed tax rates 殺 B'}
+        ],
+        steps:[
+          '抓開關：無國際貿易（刪 A foreign export、D import tariffs）、稅率固定（刪 B tax cut）。',
+          '唯一合法存活的是 C。'
+        ],
+        medNote:'英文題的 assuming / while preserving / given that 幾乎都是用來殺掉 2–3 個選項的開關。'
+      },
+      {
+        id:29, cat:'C', tech:'stem_odd', lang:'zh', domain:'民法', isTrapCalibration:false,
+        hint:'題幹刻意強調丙【明知該錶為借用物】，直接殺掉說丙「不知情／善意」的選項！',
+        stem:'甲將名錶借給乙，乙擅自出售給【明知該錶為借用物】的丙。依民法 [[善意取得]] 規定，下列何者正確？',
+        options:[
+          '丙雖明知乙無權處分，仍可主張善意取得所有權。',
+          '因丙非善意第三人，故無法依善意取得制度取得所有權。',
+          '因丙完全不知情，故甲不得向丙請求返還名錶。',
+          '乙與丙之買賣因丙屬善意無過失，自動對甲發生效力。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹矛盾排除', text:'「明知」直接殺掉 C（不知情）與 D（善意無過失）'}
+        ],
+        steps:[
+          'C、D 直接違背題幹「明知」，先刪除。',
+          'A 寫「雖明知仍可主張善意」，字面自相矛盾，選 B。'
+        ],
+        medNote:'臨床題若強調病患「無發燒、無外傷史」，立刻拿去砍掉所有感染或外傷選項。'
+      },
+      {
+        id:30, cat:'C', tech:'stem_odd', lang:'en', domain:'物理', isTrapCalibration:false,
+        hint:'圈出 vacuum（無空氣）與 zero magnetic field（無磁場）兩個開關！',
+        stem:'An optical test runs inside a 【vacuum chamber with zero magnetic field】. Which phenomenon can still alter a [[photon beam]]?',
+        options:[
+          'Air resistance from dense nitrogen molecules along the beam.',
+          'Magnetic deflection induced by strong Lorentz forces.',
+          'Reflection from an internal precision mirror or gravitational lensing.',
+          'Atmospheric scattering combined with magnetic drag.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹排除開關', text:'vacuum 殺 A/D；zero magnetic field 殺 B/D'}
+        ],
+        steps:[
+          'A 有 Air、B 有 Magnetic、D 兩者皆有，全數與題幹矛盾。',
+          '選 C。'
+        ],
+        medNote:'做「關鍵字矛盾核對」完全不需要背公式，3 秒就能殺光三個誘答。'
+      },
+      {
+        id:31, cat:'C', tech:'stem_odd', lang:'zh', domain:'財務會計', isTrapCalibration:false,
+        hint:'三同選一異：看四個選項括號裡衡量的對象！',
+        stem:'在企業財務報表分析中，下列哪一項指標的本質與其他三者最不相同？',
+        options:[
+          '[[流動比率]]（衡量短期償債能力）',
+          '[[速動比率]]（衡量短期變現償債能力）',
+          '[[現金比率]]（衡量即時償債能力）',
+          '[[股東權益報酬率]]（衡量長期獲利效率）'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A/B/C 全屬「償債能力」，唯獨 D 為「獲利效率」'}
+        ],
+        steps:[
+          '略過會計名詞，掃描括號說明：A、B、C 全是「償債能力」。',
+          '只有 D 是「獲利效率」，直接選 D。'
+        ],
+        medNote:'解剖考「下列哪塊肌肉支配神經與其他三者不同」時，同樣先歸類三同再抓一異。'
+      },
+      {
+        id:32, cat:'C', tech:'stem_odd', lang:'en', domain:'總體經濟', isTrapCalibration:false,
+        hint:'三同選一異：看每個選項開頭動詞的方向（降/買/鬆 vs. 升）！',
+        stem:'Which central bank action is classified as [[contractionary monetary policy]] rather than expansionary?',
+        options:[
+          'Lowering the [[policy interest rate]] to stimulate borrowing.',
+          'Purchasing [[treasury bonds]] to inject liquidity into banks.',
+          'Reducing the [[reserve ratio]] to expand credit supply.',
+          'Raising the [[discount rate]] to cool down inflation.'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A(Lowering/stimulate)、B(inject)、C(Reducing/expand) 皆為放鬆，唯獨 D(Raising/cool down) 反向'}
+        ],
+        steps:[
+          'A、B、C 方向一致都是「降息／注入／擴張」。',
+          '只有 D 是 Raising（升息）與 cool down（降溫），唯一反向者必為正解，選 D。'
+        ],
+        medNote:'藥理與生理英文題（如交感 vs. 副交感效應）極常出現「三升一降」或「三擴張一收縮」。'
+      },
+      {
+        id:33, cat:'C', tech:'stem_odd', lang:'zh', domain:'地質學', isTrapCalibration:false,
+        hint:'三同選一異：看括號裡的形成動詞（冷卻 vs. 變質）。',
+        stem:'關於岩石成因分類，下列哪一種岩石不屬於 [[火成岩]] 家族？',
+        options:[
+          '[[花崗岩]]（岩漿於地底緩慢冷卻結晶而成）',
+          '[[玄武岩]]（岩漿噴出地表快速冷卻凝固而成）',
+          '[[安山岩]]（火山熔岩冷卻形成之中性岩）',
+          '[[大理岩]]（石灰岩受高溫高壓變質重結晶而成）'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A/B/C 皆為「岩漿／熔岩冷卻」，唯獨 D 為「變質」'}
+        ],
+        steps:[
+          '遮掉石頭名字，A、B、C 全是「岩漿冷卻」。',
+          '只有 D 是「變質重結晶」，選 D。'
+        ],
+        medNote:'組織學考三種軟骨或上皮分類時，抓出唯一機制不同者即可秒殺。'
+      },
+      {
+        id:34, cat:'C', tech:'stem_odd', lang:'en', domain:'資工/演算法', isTrapCalibration:false,
+        hint:'三同選一異：直接看四個選項裡的數學複雜度符號！',
+        stem:'Which sorting algorithm does NOT share the same average-case time complexity class as the other three?',
+        options:[
+          '[[Merge Sort]] — divide-and-conquer with O(n log n) scaling',
+          '[[Quick Sort]] — partition-based with average O(n log n) scaling',
+          '[[Heap Sort]] — binary-heap selection with O(n log n) scaling',
+          '[[Bubble Sort]] — adjacent swapping with O(n²) quadratic scaling'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A/B/C 皆為 O(n log n)，唯獨 D 為 O(n²)'}
+        ],
+        steps:[
+          '直接掃描數學符號：三個 O(n log n) 配一個 O(n²)。',
+          '選 D。'
+        ],
+        medNote:'問「何者與其他三者不同」時，優先掃描選項中的數字、單位或層級詞。'
+      },
+      {
+        id:35, cat:'C', tech:'stem_odd', lang:'zh', domain:'行政法', isTrapCalibration:false,
+        hint:'三同選一異：看四個機構的尾綴詞（法院／法庭 vs. 委員會）。',
+        stem:'依我國公法救濟體系，下列哪一項屬於「行政機關內部自我審查」，而非司法機關審理？',
+        options:[
+          '[[高等行政法院]] 所為之撤銷訴訟判決',
+          '[[最高行政法院]] 所為之終審法律裁判',
+          '[[憲法法庭]] 所為之違憲審查裁判',
+          '[[訴願審議委員會]] 所為之訴願決定'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A/B/C 皆為「法院／法庭」，唯獨 D 為「委員會」'}
+        ],
+        steps:[
+          'A、B、C 都是法院／法庭（司法機關），只有 D 是委員會。',
+          '選 D。'
+        ],
+        medNote:'解剖題若三個選項都是動脈、唯一一個是靜脈或竇，看詞尾就能瞬間過濾。'
+      },
+      {
+        id:36, cat:'C', tech:'stem_odd', lang:'zh', domain:'資工/資料庫', isTrapCalibration:false,
+        hint:'題幹「嚴格禁止髒讀」＋問「應排除哪種做法」→ 找允許讀取未提交資料的選項！',
+        stem:'某資料庫系統要求【嚴格禁止髒讀（Dirty Read）】，則在設計時應【排除】下列哪一種做法？',
+        options:[
+          '啟用 [[ACID 原子性]] 以確保失敗時自動回滾。',
+          '將隔離等級調高至 [[Read Committed]] 以防止讀取未提交資料。',
+          '將隔離等級設為 [[Read Uncommitted]]，允許直接讀取尚未提交的暫存資料。',
+          '建立 [[預寫式日誌 (WAL)]] 以協助系統崩潰後復原。'
+        ],
+        answer:2,
+        highlights:[
+          {type:'trigger', label:'🔑 紅線碰撞法', text:'題幹禁止髒讀，C 寫「允許直接讀取尚未提交資料」正面撞紅線'}
+        ],
+        steps:[
+          '題目問「應排除（不該做）」。',
+          'B 說「防止讀取未提交」，C 說「允許讀取未提交」（兩者對稱互斥），且 C 正面違反禁止髒讀，選 C。'
+        ],
+        medNote:'遇到「應排除／禁忌症」題，直接拿題幹限制條件去撞選項，唯一踩紅線者即答案。'
+      },
+
+      // ==================== 類別 D：🔢 排列順序題專攻 (12題: Q37-Q48) ====================
+      {
+        id:37, cat:'D', tech:'head_tail', lang:'zh', domain:'組織學/切片', matrixType:'order', isTrapCalibration:false,
+        hint:'啟動「首尾錨點眾數法」＋「字面尺標」：Ultrathin（超薄）一定排最後，哪幾個選項 4 在最後？開頭哪個數字出現最多次？',
+        stem:'下列病理組織切片，請以切片厚薄，從【最厚排列到最薄】：\n1. [[Paraffin section]]\n2. [[Semi-thin section]]\n3. [[Cryostat section]]\n4. [[Ultrathin section]]',
+        options:[
+          '1, 2, 3, 4',
+          '2, 3, 4, 1',
+          '3, 2, 1, 4',
+          '3, 1, 2, 4'
+        ],
+        answer:3,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 3 出現 2 次（C/D）；結尾 4 出現 3 次（A/C/D）→ 瞬間鎖定 C vs. D！'},
+          {type:'trigger', label:'📏 字面尺標', text:'Semi-thin（半薄）一定比普通 Paraffin 薄、但比 Ultrathin 厚 → 2 必在 4 前面 → D！'}
+        ],
+        steps:[
+          '看「結尾眾數」：4 (Ultrathin 超薄) 在結尾出現 3 次，立刻刪掉 B。',
+          '看「開頭眾數」：3 在開頭出現 2 次（C、D），優先鎖定 C 與 D 二選一！',
+          '比對 C (3,2,1,4) 與 D (3,1,2,4)：2 叫 Semi-thin（半薄），字面上緊鄰 4 Ultrathin（超薄），所以 2 要排在 4 前面，秒選 D！'
+        ],
+        medNote:'這就是你組織第 1 次考卷第 2 題原題！靠「首尾眾數＋字面尺標」，完全不用背微米數字就能穩拿。'
+      },
+      {
+        id:38, cat:'D', tech:'head_tail', lang:'zh', domain:'計算機架構', matrixType:'order', isTrapCalibration:false,
+        hint:'先看 4 個選項的開頭與結尾眾數，再確認哪個字面代表「最接近核心/最快」。',
+        stem:'請將下列電腦記憶體階層，依存取速度【由最快到最慢】排列：\n1. [[CPU 暫存器 (Register)]]\n2. [[L1 快取 (Cache)]]\n3. [[主記憶體 (RAM)]]\n4. [[固態硬碟 (SSD)]]',
+        options:[
+          '1, 2, 3, 4',
+          '2, 1, 3, 4',
+          '1, 3, 2, 4',
+          '4, 3, 2, 1'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 1 出現 2 次（A/C）；結尾 4 出現 3 次（A/B/C）→ 鎖定 A vs. C'},
+          {type:'trigger', label:'🔀 相鄰對調識破', text:'C 把 2(快取) 與 3(主記憶體) 對調；快取(Cache)字面就是為了比主記憶體快 → A'}
+        ],
+        steps:[
+          '首尾統計：開頭 1 出現 2 次，結尾 4 出現 3 次，先刪 B 與 D，剩 A、C。',
+          'A 與 C 只差 2 和 3 對調：L1 快取（Cache）一定比主記憶體快，選 A。'
+        ],
+        medNote:'排序題最常見的誘答就是把正解「相鄰兩項對調」，首尾鎖定後只需判斷那一對的先後即可。'
+      },
+      {
+        id:39, cat:'D', tech:'scale_root', lang:'en', domain:'演算法/資工', matrixType:'order', isTrapCalibration:false,
+        hint:'純看數學字面尺標：1 < log n < n < n²，再核對首尾眾數！',
+        stem:'Rank the following [[algorithm time complexities]] from 【fastest (smallest growth) to slowest (largest growth)】:\n1. O(1)\n2. O(log n)\n3. O(n)\n4. O(n²)',
+        options:[
+          '1, 3, 2, 4',
+          '1, 2, 3, 4',
+          '2, 1, 3, 4',
+          '1, 2, 4, 3'
+        ],
+        answer:1,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 1 出現 3 次（A/B/D）；結尾 4 出現 3 次（A/B/C）→ 交集鎖定 A vs. B'},
+          {type:'trigger', label:'📏 字面尺標', text:'log n 成長遠小於 n → 2 必在 3 前面 → B'}
+        ],
+        steps:[
+          '開頭眾數是 1（3次），結尾眾數是 4（3次），交集立刻鎖定 A 與 B。',
+          'A 與 B 只差 2 與 3 的相對順序，對數 log n 必小於線性 n，選 B。'
+        ],
+        medNote:'當開頭眾數與結尾眾數都高達 3 次時，兩者交集常常直接把 4 選 1 縮成 2 選 1。'
+      },
+      {
+        id:40, cat:'D', tech:'adj_swap', lang:'zh', domain:'地質/大氣', matrixType:'order', isTrapCalibration:false,
+        hint:'利用首尾眾數鎖定兩項，再抓「對流層（地面生活）→ 平流層（飛機）→ 中氣層 → 增溫層」的字面線索。',
+        stem:'請將地球大氣層【由最接近地表（最低）到最高】排列：\n1. [[平流層 (Stratosphere)]]\n2. [[對流層 (Troposphere)]]\n3. [[增溫層 (Thermosphere)]]\n4. [[中氣層 (Mesosphere)]]',
+        options:[
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 4, 1, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 出現 3 次（A/C/D）；結尾 3 出現 3 次（A/B/C）→ 鎖定 A vs. C'},
+          {type:'trigger', label:'📏 字面尺標', text:'4 叫「中」氣層（Meso-），一定夾在 1 與 3 中間，不可能在 1 前面 → A'}
+        ],
+        steps:[
+          '開頭眾數為 2（3次），結尾眾數為 3（3次），交集瞬間鎖定 A (2,1,4,3) 與 C (2,4,1,3)。',
+          '看 4 的字面「中氣層 / Meso-」，排在中間層級，故 1 在 4 前，選 A！'
+        ],
+        medNote:'看到字根 Meso-（中）、Sub-（下）、Super-（上）、Ultra-（超），都是送分的相對位置錨點。'
+      },
+      {
+        id:41, cat:'D', tech:'head_tail', lang:'zh', domain:'經濟/歷史', matrixType:'order', isTrapCalibration:false,
+        hint:'先用首尾錨點眾數縮減選項，再用「工業革命 → 大蕭條 → 網際網路 → 生成式 AI」的時間直覺定勝負。',
+        stem:'請依歷史發生時間【由最早到最晚】排列下列重大事件：\n1. [[第一次工業革命]]\n2. [[1929 經濟大蕭條]]\n3. [[全球資訊網 (WWW) 普及]]\n4. [[大型語言模型 (LLM) 爆發]]',
+        options:[
+          '1, 2, 3, 4',
+          '2, 1, 3, 4',
+          '1, 3, 2, 4',
+          '1, 2, 4, 3'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 1 (3次) ∩ 結尾 4 (3次) → 鎖定 A vs. C'}
+        ],
+        steps:[
+          '開頭 1 出現 3 次，結尾 4 出現 3 次，直接刪 B、D。',
+          'A 與 C 只差 2 和 3 對調，1929 必早於網路普及，選 A。'
+        ],
+        medNote:'胚胎發育順序題（受精 → 桑椹胚 → 囊胚 → 原腸胚）也是完全相同的首尾錨點＋相鄰對調結構。'
+      },
+      {
+        id:42, cat:'D', tech:'scale_root', lang:'zh', domain:'空間尺度', matrixType:'order', isTrapCalibration:false,
+        hint:'純看國際單位制字首尺標：Milli (10⁻³) > Micro (10⁻⁶) > Nano (10⁻⁹) > Pico (10⁻¹²)。',
+        stem:'請將下列長度單位【由最大到最小】排列：\n1. [[奈米 (Nanometer)]]\n2. [[微米 (Micrometer)]]\n3. [[毫米 (Millimeter)]]\n4. [[皮米 (Picometer)]]',
+        options:[
+          '3, 1, 2, 4',
+          '3, 2, 1, 4',
+          '2, 3, 1, 4',
+          '3, 2, 4, 1'
+        ],
+        answer:1,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 3 (3次) ∩ 結尾 4 (3次) → 鎖定 A vs. B'},
+          {type:'trigger', label:'📏 字面尺標', text:'Micro(微米 10⁻⁶) 大於 Nano(奈米 10⁻⁹) → 2 在 1 前 → B'}
+        ],
+        steps:[
+          '開頭眾數 3（3次），結尾眾數 4（3次），交集鎖定 A 與 B。',
+          '只需判斷 2(微米) 與 1(奈米) 誰大：微米大於奈米，選 B。'
+        ],
+        medNote:'組織學與微生物常考細胞／病毒／胞器大小排序，先抓最大與最小錨點就能砍半。'
+      },
+      {
+        id:43, cat:'D', tech:'adj_swap', lang:'zh', domain:'專案管理', matrixType:'order', isTrapCalibration:false,
+        hint:'流程排序題看因果先後：「啟動 → 規劃 → 執行 → 結案」，先看首尾眾數！',
+        stem:'依標準專案管理生命週期（PMBOK），請將下列階段【由先到後】排列：\n1. [[專案規劃 (Planning)]]\n2. [[專案啟動 (Initiating)]]\n3. [[專案結案 (Closing)]]\n4. [[專案執行 (Executing)]]',
+        options:[
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 4, 1, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (3次) ∩ 結尾 3 (3次) → 鎖定 A vs. C'},
+          {type:'trigger', label:'🔀 因果相對順序', text:'必須先「規劃(1)」才能「執行(4)」→ 1 在 4 前 → A'}
+        ],
+        steps:[
+          '開頭 2（啟動）出現 3 次，結尾 3（結案）出現 3 次，鎖定 A、C。',
+          '規劃(1) 必然在執行(4) 之前，選 A。'
+        ],
+        medNote:'生理訊號傳遞或凝血級聯排序題，只要抓住「其中一組因果先後（A 必觸發 B）」就能在二選一中勝出。'
+      },
+      {
+        id:44, cat:'D', tech:'scale_root', lang:'en', domain:'醫學/組織層級', matrixType:'order', isTrapCalibration:false,
+        hint:'由淺到深（Superficial to Deep）：看到 Superficial 放頭、Deep 放尾，再看中間的 Transitional！',
+        stem:'Order the zones of [[articular cartilage]] from 【most superficial (surface) to deepest (subchondral bone)】:\n1. [[Intermediate (transitional) zone]]\n2. [[Superficial (tangential) zone]]\n3. [[Calcified zone]]\n4. [[Deep (radial) zone]]',
+        options:[
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 4, 1, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (3次) ∩ 結尾 3 (3次) → 鎖定 A vs. C'},
+          {type:'trigger', label:'📏 字面尺標', text:'1 叫 Intermediate（中間層），一定在 4 Deep（深層）之前 → A'}
+        ],
+        steps:[
+          '2 寫著 Superficial（淺層）放第 1，3 寫著 Calcified（貼近硬骨鈣化）放最後，首尾眾數鎖定 A、C。',
+          '1 是 Intermediate（中間），一定比 4 Deep（深層）淺，選 A。'
+        ],
+        medNote:'這對應你組織第 1 次考卷第 49 題！英文層級名詞本身就藏著排序答案。'
+      },
+      {
+        id:45, cat:'D', tech:'head_tail', lang:'zh', domain:'法律程序', matrixType:'order', isTrapCalibration:false,
+        hint:'用首尾眾數法：哪個編號在開頭出現 3 次？哪個在結尾出現 3 次？',
+        stem:'依我國一般刑事訴訟流程，請將下列階段【由先到後】排列：\n1. [[檢察官提起公訴]]\n2. [[警方偵查移送]]\n3. [[法院審判宣判]]\n4. [[法務部定讞執行]]',
+        options:[
+          '2, 1, 3, 4',
+          '1, 2, 3, 4',
+          '2, 3, 1, 4',
+          '2, 1, 4, 3'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (3次) ∩ 結尾 4 (3次) → 鎖定 A vs. C'}
+        ],
+        steps:[
+          '開頭眾數 2（3次），結尾眾數 4（3次），先刪 B 與 D。',
+          '剩 A (2,1,3,4) 與 C (2,3,1,4)：必須先起訴(1) 法院才能審判(3)，選 A。'
+        ],
+        medNote:'在考場上用筆把「開頭最多的數字」和「結尾最多的數字」畫出來，5 秒內就變二選一。'
+      },
+      {
+        id:46, cat:'D', tech:'adj_swap', lang:'en', domain:'計算機網路', matrixType:'order', isTrapCalibration:false,
+        hint:'從最底層（Physical 實體線）往上到最高層（Application 應用程式），先核對首尾眾數！',
+        stem:'Order these [[OSI model layers]] from 【lowest (hardware) to highest (user software)】:\n1. [[Network layer]]\n2. [[Physical layer]]\n3. [[Application layer]]\n4. [[Transport layer]]',
+        options:[
+          '2, 1, 4, 3',
+          '2, 4, 1, 3',
+          '1, 2, 4, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (Physical, 3次) ∩ 結尾 3 (Application, 3次) → 鎖定 A vs. B'}
+        ],
+        steps:[
+          '開頭 2（實體硬體）3次，結尾 3（應用軟體）3次，交集鎖定 A 與 B。',
+          '網路層 (IP, Layer 3) 在傳輸層 (TCP, Layer 4) 之下 → 1 在 4 前，選 A。'
+        ],
+        medNote:'就算完全不懂 1 和 4 誰先誰後，首尾錨點也已經幫你把 25% 勝率拉高到 50%！'
+      },
+      {
+        id:47, cat:'D', tech:'scale_root', lang:'zh', domain:'全火星文排序', matrixType:'order', isTrapCalibration:false,
+        hint:'全火星文不用怕！看英文前綴詞尺標（Macro- / Meso- / Micro- / Nano-）加上首尾眾數！',
+        stem:'請將下列 [[阿爾法粒子槽]] 的管徑規格【由最粗（最大）到最細（最小）】排列：\n1. [[Micro-克林管]]\n2. [[Macro-克林管]]\n3. [[Nano-克林管]]\n4. [[Meso-克林管]]',
+        options:[
+          '2, 4, 1, 3',
+          '2, 1, 4, 3',
+          '4, 2, 1, 3',
+          '2, 4, 3, 1'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (Macro, 3次) ∩ 結尾 3 (Nano, 3次) → 鎖定 A vs. B'},
+          {type:'trigger', label:'📏 詞根前綴尺標', text:'Macro(大) > Meso(中) > Micro(微) > Nano(奈) → 2, 4, 1, 3'}
+        ],
+        steps:[
+          '完全不管「克林管」是什麼，只看前綴：Macro（巨）最大放頭、Nano（奈）最小放尾。',
+          '中間兩個：Meso（中）大於 Micro（微），所以 4 在 1 前面，100% 鎖定 A！'
+        ],
+        medNote:'這就是詞根前綴＋首尾眾數的終極威力，就算名詞全換成火星文也能滿分。'
+      },
+      {
+        id:48, cat:'D', tech:'head_tail', lang:'zh', domain:'解剖/組織層次', matrixType:'order', isTrapCalibration:false,
+        hint:'消化道管壁由內（管腔）到外：黏膜 → 黏膜下 → 肌肉 → 外膜，搭配首尾眾數秒殺！',
+        stem:'請將 [[消化道管壁]] 的四層組織結構，【由最內層（靠近管腔）到最外層】排列：\n1. [[黏膜下層 (Submucosa)]]\n2. [[黏膜層 (Mucosa)]]\n3. [[外膜／漿膜層 (Adventitia/Serosa)]]\n4. [[肌肉外層 (Muscularis externa)]]',
+        options:[
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 4, 1, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (3次) ∩ 結尾 3 (3次) → 鎖定 A vs. C'},
+          {type:'trigger', label:'📏 字面尺標', text:'1 叫「黏膜下層(Sub-mucosa)」，字面上必緊跟在 2「黏膜層」後面 → A'}
+        ],
+        steps:[
+          '開頭眾數 2（3次），結尾眾數 3（3次），鎖定 A 與 C。',
+          'Submucosa（黏膜下層）字面就告訴你它緊貼在 Mucosa 下面，所以 2 後面接 1，選 A！'
+        ],
+        medNote:'醫學層次排序題（如表皮五層、腦膜三層、腹壁層次）善用 Sub- / Externa / Interna 字面就能秒殺。'
+      },
+
+      // ==================== 類別 E：🔢 多項數字組合題 (6題: Q49-Q54) ====================
+      {
+        id:49, cat:'E', tech:'pivot_combo', lang:'zh', domain:'資工/資料結構', matrixType:'combo', isTrapCalibration:false,
+        hint:'千萬別 5 條全看！先看矩陣：哪個編號在選項裡只出現 3 次、而且帶有武斷極端詞「保證」？',
+        stem:'關於 [[雜湊表 (Hash Table)]] 的敘述，下列哪些【正確】？\n1. 平均查詢時間通常為 O(1)\n2. 可能發生雜湊碰撞\n3. 需設計適當的雜湊函數\n4. 保證所有元素永遠依大小自動排序\n5. 支援鍵值對存取',
+        options:[
+          '1, 2, 3, 4',
+          '1, 2, 3, 5',
+          '1, 3, 4, 5',
+          '2, 3, 4, 5'
+        ],
+        answer:1,
+        highlights:[
+          {type:'matrix', label:'🎯 樞紐編號秒殺', text:'編號 3 出現 4 次直接跳過！編號 4 含極端詞「保證所有永遠」→ 刪掉含 4 的 A/C/D，秒剩 B！'}
+        ],
+        steps:[
+          '掃描 4 個選項：編號 3 每個選項都有，直接跳過不讀！',
+          '快速掃描 1~5 找極端詞：編號 4 寫「保證所有元素永遠依大小排序」，極度可疑！',
+          '只要把包含編號 4 的 A、C、D 全刪掉，唯一生還者就是 B！'
+        ],
+        medNote:'組合題最忌諱從 1 慢慢讀到 6，先找「踩極端詞的編號」直接砍選項，10 秒解決一題。'
+      },
+      {
+        id:50, cat:'E', tech:'pivot_combo', lang:'zh', domain:'經濟學', matrixType:'combo', isTrapCalibration:false,
+        hint:'編號 1、2 每個選項都有直接跳過！只需在編號 3 與 4 之間抓出哪一條是極端錯句！',
+        stem:'關於 [[完全競爭市場]] 的理論假設，下列哪些【正確】？\n1. 市場上有眾多買者與賣者\n2. 產品具有同質性\n3. 廠商進出市場大致自由\n4. 單一廠商完全壟斷定價權且禁止競爭者加入\n5. 市場資訊相對透明',
+        options:[
+          '1, 2, 3, 4',
+          '1, 2, 4, 5',
+          '1, 2, 3, 5',
+          '1, 2, 3, 4, 5'
+        ],
+        answer:2,
+        highlights:[
+          {type:'matrix', label:'🎯 共有項跳過＋樞紐項', text:'1、2 全共有直接跳過！編號 4「完全壟斷且禁止」與競爭矛盾 → 砍 A/B/D，秒選 C！'}
+        ],
+        steps:[
+          '1 與 2 出現在全部 4 個選項，100% 是對的，連看都不用看！',
+          '檢查樞紐編號 4：「完全壟斷、禁止競爭者」，明顯與題目「完全競爭」相反。',
+          '刪掉所有含 4 的選項（A、B、D），直接選 C！'
+        ],
+        medNote:'養成先看選項結構再讀敘述的習慣，共有項全部跳過，能幫你省下 60% 閱讀時間。'
+      },
+      {
+        id:51, cat:'E', tech:'pivot_combo', lang:'en', domain:'作業系統', matrixType:'combo', isTrapCalibration:false,
+        hint:'Number 1 is in all options (skip it!). Check Number 4 which contains "never" and "zero".',
+        stem:'Which of the following statements about [[CPU caching]] are【CORRECT】?\n1. Exploits temporal and spatial locality\n2. Typically faster than main RAM\n3. Smaller in capacity than disk storage\n4. Never experiences a cache miss and requires zero power\n5. Helps reduce average memory access time',
+        options:[
+          '1, 2, 3, 4',
+          '1, 2, 4, 5',
+          '1, 3, 4, 5',
+          '1, 2, 3, 5'
+        ],
+        answer:3,
+        highlights:[
+          {type:'matrix', label:'🎯 樞紐編號秒殺', text:'1 全共有跳過；4 含 Never / zero power 極端詞 → 刪 A/B/C，唯獨 D 不含 4！'}
+        ],
+        steps:[
+          '選項皆含 1，跳過 1。',
+          '掃描找地雷：4 寫 Never experiences... and requires zero power，明顯為假。',
+          '唯一不含 4 的選項是 D，直接秒殺！'
+        ],
+        medNote:'英文組合題用「找極端詞編號 → 排除法」甚至比中文題更快！'
+      },
+      {
+        id:52, cat:'E', tech:'pivot_combo', lang:'zh', domain:'解剖/背部肌群', matrixType:'combo', isTrapCalibration:false,
+        hint:'看 4 個選項：1、3、5 的分佈，先抓出「1 和 2 都對」或「4 寫到肋骨角」的樞紐編號！',
+        stem:'下列有關 [[內在背部肌群 (Intrinsic back muscles)]] 的敘述，哪些【正確】？\n1. 由脊神經的後側支（Posterior rami）支配\n2. 與姿勢維持及脊柱運動有關\n3. [[髂肋肌]] 是豎脊肌群最外側且最有效率的側彎肌\n4. [[橫棘肌群]] 位於棘突與肋骨角之間（應為橫突之間）\n5. 橫棘肌群近端附著於橫突上\n6. 旋轉肌與提肋肌分佈可以橫突為界',
+        options:[
+          '1, 3, 4, 5',
+          '1, 2, 4, 5',
+          '1, 2, 3, 5, 6',
+          '1, 2, 3, 4, 6'
+        ],
+        answer:2,
+        highlights:[
+          {type:'matrix', label:'🎯 樞紐編號秒殺', text:'編號 1 全共有跳過！編號 4 出現在 A/B/D，一旦判 4 錯，唯一不含 4 的就是 C！'}
+        ],
+        steps:[
+          '這就是你解剖第 1 次考卷第 46 題！編號 1 全都有，直接跳過。',
+          '編號 2（姿勢維持與脊柱運動）明顯正確，先刪 A。',
+          '剩 B、C、D，關鍵分水嶺就是編號 4：橫棘肌群（Transverso-spinalis）字面就是橫突到棘突，不是肋骨角！刪 B、D，秒選 C！'
+        ],
+        medNote:'6 選多的題目看起來很嚇人，其實只要抓出「出現 3 次的那個錯編號」，就能一刀清場。'
+      },
+      {
+        id:53, cat:'E', tech:'pivot_combo', lang:'zh', domain:'管理學', matrixType:'combo', isTrapCalibration:false,
+        hint:'1 與 2 幾乎都在，專看哪個編號出現「完全禁止、絕對不可」的極端詞！',
+        stem:'在企業 [[風險管理流程]] 中，下列哪些步驟屬於標準做法？\n1. 辨識潛在風險來源\n2. 評估風險發生機率與衝擊\n3. 擬定風險因應與轉移策略\n4. 完全禁止任何投資與營運活動以達零風險\n5. 持續監控並定期檢討修正',
+        options:[
+          '1, 2, 3, 4',
+          '1, 2, 3, 5',
+          '1, 2, 4, 5',
+          '2, 3, 4, 5'
+        ],
+        answer:1,
+        highlights:[
+          {type:'matrix', label:'🎯 樞紐編號秒殺', text:'2 全共有跳過；4 含「完全禁止任何…零風險」→ 刪 A/C/D，秒選 B！'}
+        ],
+        steps:[
+          '跳過全共有的 2。',
+          '掃描 4：「完全禁止任何營運以達零風險」顯然荒謬。',
+          '刪掉所有含 4 的選項（A、C、D），只剩 B。'
+        ],
+        medNote:'組合題裡如果有 3 個選項都包含同一個荒謬編號，不要懷疑，剩下唯一不含它的就是正解！'
+      },
+      {
+        id:54, cat:'E', tech:'pivot_combo', lang:'zh', domain:'全火星文組合', matrixType:'combo', isTrapCalibration:false,
+        hint:'全火星文組合題！直接跳過全共有的 1，找出唯一踩「永遠／完全無須／絕不」極端詞的編號！',
+        stem:'關於 [[賽隆能量核心]] 的安全操作規範，下列哪些敘述【正確】？\n1. 啟動前通常需檢查 [[克羅閥]] 壓力\n2. 過載時系統可能會自動觸發冷卻循環\n3. 定期校正 [[菲尼感測器]] 有助於維持穩定\n4. 核心永遠不會老化，完全無須任何維護且絕不發生熱衰減\n5. 異常時可透過備援迴路逐步降載',
+        options:[
+          '1, 2, 3, 4',
+          '1, 2, 4, 5',
+          '1, 3, 4, 5',
+          '1, 2, 3, 5'
+        ],
+        answer:3,
+        highlights:[
+          {type:'matrix', label:'🎯 零知識樞紐秒殺', text:'1 全共有跳過；4 連發「永遠不會、完全無須、絕不」→ 唯一不含 4 的只有 D！'}
+        ],
+        steps:[
+          '完全看不懂火星文，但 1 全共有直接跳過。',
+          '編號 2「可能」、3「有助於」、5「可透過…逐步」全為安全緩衝語氣；唯獨 4 踩滿極端詞。',
+          '排除含 4 的 A、B、C，直接選 D！'
+        ],
+        medNote:'這題證明了「組合樞紐法＋語氣雷達」聯手，即使 100% 看不懂文字也能一擊必殺。'
+      },
+
+      // ==================== 類別 F：👽 全火星文零知識盲解題 (10題: Q55-Q64) ====================
+      {
+        id:55, cat:'F', tech:'stem_odd', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'圈出題幹的「克林閥維持正常、未異常閉鎖」，先把跟它矛盾的選項殺光！',
+        stem:'探討 [[薩爾頓效應]] 時，若 [[克林閥]] 已確認【維持正常運作、未出現異常閉鎖】，則 [[莫爾克偏移]] 的最合理成因為何？',
+        options:[
+          '較可能是 [[法倫網]] 調節失衡，使 [[卡巴拉係數]] 在特定條件下偏離常態。',
+          '必然是因為 [[克林閥]] 發生異常閉鎖，導致內部壓力急劇上升。',
+          '必定與 [[德塔軸]] 完全無關，僅能歸因於外部溫度的單一影響。',
+          '係因 [[克林閥]] 完全失效後，引發 [[法倫網]] 不可逆永久斷裂。'
+        ],
+        answer:0,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹開關', text:'克林閥正常 → 直接殺掉 B、D'},
+          {type:'extreme', label:'🚨 極端詞', text:'C 含「必定完全無關、僅能單一」→ 殺 C'}
+        ],
+        steps:[
+          '題幹說克林閥正常，直接刪掉怪克林閥的 B 與 D。',
+          '剩 A 與 C，C 踩極端詞地雷，A 帶「較可能、特定條件下」，選 A。'
+        ],
+        medNote:'考場遇冷門題時，這就是最標準的「題幹開關＋語氣雷達」二連擊。'
+      },
+      {
+        id:56, cat:'F', tech:'stem_odd', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'三同選一異：看四個火星文模組冒號後面的動作方向！',
+        stem:'在 [[托爾曼系統]] 中，下列哪一項不屬於「被動式耗能模組」？',
+        options:[
+          '[[阿法阻尼器]]：吸收震盪並將動能轉為熱能散逸',
+          '[[貝塔衰減片]]：降低訊號振幅並消耗過載電能',
+          '[[伽瑪濾波槽]]：阻隔雜訊並以熱散逸方式耗損干擾',
+          '[[德塔增壓泵]]：由外部供電主動放大液壓並輸出動能'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🎯 三同選一異', text:'A/B/C 皆為「吸收／降低／耗損」，唯獨 D 為「主動放大輸出」'}
+        ],
+        steps:[
+          '跳過火星文名稱，只看行為極性：A、B、C 全是「減少／耗散」。',
+          '只有 D 是「主動放大並輸出」，選 D。'
+        ],
+        medNote:'即使專有名詞全被塗黑，動詞方向「三負一正」依然能一秒破題。'
+      },
+      {
+        id:57, cat:'F', tech:'overlap', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'三個變數直向統計眾數，交集點就是母本正解！',
+        stem:'當 [[梅林反應爐]] 進入超載模式時，其內部參數的典型連動為何？',
+        options:[
+          '[[克羅值]] 上升、[[索爾流]] 減緩、[[菲尼閥]] 開啟',
+          '[[克羅值]] 下降、[[索爾流]] 減緩、[[菲尼閥]] 開啟',
+          '[[克羅值]] 上升、[[索爾流]] 加速、[[菲尼閥]] 開啟',
+          '[[克羅值]] 上升、[[索爾流]] 減緩、[[菲尼閥]] 關閉'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'上升(3) ∩ 減緩(3) ∩ 開啟(3) ＝ A'}
+        ],
+        steps:[
+          '統計三欄眾數：上升(3)、減緩(3)、開啟(3)。',
+          '唯一全中眾數的是 A。'
+        ],
+        medNote:'純骨架交集題，5 秒內即可完成。'
+      },
+      {
+        id:58, cat:'F', tech:'mirror', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'A 與 B 走向兩極端（絕對靜止 vs. 零秒崩解），找出站在中間且語氣溫和的折衷項！',
+        stem:'根據 [[蘭姆定理]]，當 [[阿爾巴係數]] 超過臨界值時，系統最可能出現何種狀態？',
+        options:[
+          '系統永遠不會產生任何波動，且絕對維持靜止。',
+          '系統必然在零秒內全面崩解，毫無緩衝餘地。',
+          '系統通常會轉入 [[次穩態震盪]]，並隨阻尼大小逐步收斂。',
+          '此定理僅適用於真空，在地球大氣下完全無效。'
+        ],
+        answer:2,
+        highlights:[
+          {type:'mirror', label:'🪞 兩極端互斥', text:'A（絕對靜止）vs. B（全面崩解）'},
+          {type:'hedge', label:'🛡️ 折衷緩衝', text:'C 含「通常、逐步收斂」'}
+        ],
+        steps:[
+          'A、B 兩極端，D 踩「僅適用／完全無效」地雷。',
+          'C 語氣溫和且折衷，選 C。'
+        ],
+        medNote:'把四個選項的「極端度」排一遍，最不誇張的那個常是正解。'
+      },
+      {
+        id:59, cat:'F', tech:'tone', lang:'en', domain:'全火星文', isTrapCalibration:false,
+        hint:'問 TRUE，抓出 generally / may vary，刪除 exclusively / always / completely。',
+        stem:'Which statement regarding [[Nervon-7 catalysts]] is【TRUE】?',
+        options:[
+          'They exclusively operate in vacuum and immediately fail in any liquid.',
+          'They always double reaction speed regardless of pH or temperature.',
+          'They generally lower activation thresholds, though efficiency may vary with temperature.',
+          'They are completely indestructible and never undergo degradation.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'hedge', label:'🛡️ 保守緩衝詞', text:'C 含 generally / may vary'},
+          {type:'extreme', label:'🚨 極端詞地雷', text:'A(exclusively/any), B(always/regardless), D(completely/never)'}
+        ],
+        steps:[
+          'A、B、D 皆含強烈極端詞。',
+          '只有 C 呈現嚴謹科學口吻，選 C。'
+        ],
+        medNote:'英文科學題裡，「may vary with temperature/pH」幾乎永遠是正確敘述。'
+      },
+      {
+        id:60, cat:'F', tech:'head_tail', lang:'zh', domain:'全火星文排序', matrixType:'order', isTrapCalibration:false,
+        hint:'火星文排序題！看首尾錨點眾數，再看中文尺標「初階 → 中階 → 高階 → 終階」！',
+        stem:'請將 [[諾亞能量環]] 的四個演化階段【由最初到最終】排列：\n1. [[中階-索拉期]]\n2. [[初階-克倫期]]\n3. [[終階-歐米期]]\n4. [[高階-德塔期]]',
+        options:[
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 4, 1, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (初階, 3次) ∩ 結尾 3 (終階, 3次) → 鎖定 A vs. C'},
+          {type:'trigger', label:'📏 字面尺標', text:'1(中階) 必早於 4(高階) → A'}
+        ],
+        steps:[
+          '看首尾：2(初階) 3次、3(終階) 3次，鎖定 A 與 C。',
+          '1(中階) 在 4(高階) 前面，選 A。'
+        ],
+        medNote:'看到初/次/中/高/終、Primary/Secondary/Tertiary，就是免費排序尺標。'
+      },
+      {
+        id:61, cat:'F', tech:'adj_swap', lang:'en', domain:'全火星文排序', matrixType:'order', isTrapCalibration:false,
+        hint:'Check Head/Tail anchor majority, plus prefix clues: Pre- (before) → Core → Post- (after) → Terminal (end)!',
+        stem:'Order the phases of a [[Zorblax cycle]] from 【start to finish】:\n1. [[Core-Vola phase]]\n2. [[Pre-Kren phase]]\n3. [[Terminal-Tesk phase]]\n4. [[Post-Duma phase]]',
+        options:[
+          '2, 4, 1, 3',
+          '2, 1, 4, 3',
+          '1, 2, 4, 3',
+          '2, 1, 3, 4'
+        ],
+        answer:1,
+        highlights:[
+          {type:'matrix', label:'⚓ 首尾錨點鎖定', text:'開頭 2 (Pre-, 3次) ∩ 結尾 3 (Terminal-, 3次) → 鎖定 A vs. B'},
+          {type:'trigger', label:'📏 字根前綴', text:'Core(核心, 1) 必在 Post-(之後, 4) 之前 → B'}
+        ],
+        steps:[
+          'Pre-(2) 放頭，Terminal-(3) 放尾，首尾眾數鎖定 A、B。',
+          'Core(1) 發生在 Post-(4) 之前，選 B。'
+        ],
+        medNote:'醫學英文前綴 Pre- / Pro- / Meta- / Post- / Terminal 在排序題裡百發百中。'
+      },
+      {
+        id:62, cat:'F', tech:'stem_odd', lang:'en', domain:'全火星文', isTrapCalibration:false,
+        hint:'題幹問哪項功能會 preserved（保留正常），且前提是 Alpha-link 完整！',
+        stem:'During a [[Borealis scan]], 【both [[Alpha-link]] and [[Gamma-bridge]] remain completely intact】. Which output is MOST likely to be 【preserved】?',
+        options:[
+          'Signal transmission relying exclusively on the [[Alpha-link]].',
+          'Feedback loops requiring total destruction of the [[Gamma-bridge]].',
+          'Pathways mediated solely by the severed [[Beta-node]].',
+          'Complete shutdown of all [[Alpha-link]] dependent outputs.'
+        ],
+        answer:0,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹開關', text:'Alpha-link 完整 ＋ 問保留正常 → 直接對應 A！'}
+        ],
+        steps:[
+          'Alpha-link 完整，所以仰賴 Alpha-link 的傳遞（A）就會保留正常。',
+          'B、C、D 都在講破壞或關閉，選 A。'
+        ],
+        medNote:'解剖問「某處受損，但 X 完整，何者最可能保留？」時，找屬於 X 的功能就得分！'
+      },
+      {
+        id:63, cat:'F', tech:'tone', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'問【錯誤】！三個選項都有「多數／可能／部分」，抓出那個「無論任何…必然永遠絕不」的選項！',
+        stem:'關於 [[卡斯帕矩陣]] 的特性，下列敘述何者【錯誤】？',
+        options:[
+          '在多數低溫區間內，[[卡斯帕矩陣]] 通常呈現穩定對稱分布。',
+          '若外部磁通量改變，其 [[邊界係數]] 可能會微幅偏移。',
+          '部分高階 [[卡斯帕矩陣]] 可透過疊代演算法近似估算。',
+          '無論處於任何極端壓力下，所有特徵值必然永遠為零且絕不變動。'
+        ],
+        answer:3,
+        highlights:[
+          {type:'extreme', label:'🚨 極端詞地雷', text:'D 連發「無論任何、所有、必然永遠、絕不變動」'}
+        ],
+        steps:[
+          'A「多數／通常」、B「可能／微幅」、C「部分／近似」都很安全。',
+          'D 疊滿四個紅燈字，問【錯誤】直接選 D。'
+        ],
+        medNote:'養成 3 秒掃描紅燈字的視覺反射。'
+      },
+      {
+        id:64, cat:'F', tech:'scale_root', lang:'zh', domain:'全火星文', isTrapCalibration:false,
+        hint:'看醫學通用反義字根：Hypo(低)↔Hyper(高)、Tachy(快)↔Brady(慢)！',
+        stem:'若儀器出現 [[Hypo-baric]]（低壓）與 [[Tachy-spin]]（高速）雙重警報，下列哪項修復指令最符合反向校正？',
+        options:[
+          '啟動 [[Hyper-baric]] 增壓程序，並以 [[Brady-spin]] 模組降速。',
+          '啟動 [[Hypo-baric]] 洩壓程序，並以 [[Tachy-spin]] 模組加速。',
+          '啟動 [[A-baric]] 抽真空程序，並關閉所有感測器。',
+          '啟動 [[Iso-baric]] 等壓鎖定，並維持原速不變。'
+        ],
+        answer:0,
+        highlights:[
+          {type:'trigger', label:'📏 字根反義對應', text:'Hypo(低)→Hyper(高)、Tachy(快)→Brady(慢)'}
+        ],
+        steps:[
+          '低壓要增壓（Hyper-），高速要降速（Brady-）。',
+          '直接鎖定 A。'
+        ],
+        medNote:'醫學生必備字根對照：Hypo/Hyper、Tachy/Brady、Endo/Ecto、Pre/Post。'
+      },
+
+      // ==================== 類別 G：⚠️ 醫學系／AI出題「防雷校準題」 (8題: Q65-Q72) ====================
+      {
+        id:65, cat:'G', tech:'stem_odd', lang:'zh', domain:'解剖/實戰遷移', isTrapCalibration:false,
+        hint:'同時啟動「題幹開關（耳顳神經完整）」＋「三同選一異（三個表情動作 vs. 一個腺體分泌）」！',
+        stem:'某病患 [[腮腺內顏面神經分支]] 受損，但【[[耳顳神經 (Auriculotemporal n.)]] 完整】，下列哪項功能最可能保留？',
+        options:[
+          '同側閉眼功能',
+          '同側抬眉功能',
+          '同側噘嘴功能',
+          '同側腮腺副交感分泌功能'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trigger', label:'🔑 題幹開關＋三同選一異', text:'A/B/C 全是臉部表情動作，唯獨 D 是腺體分泌，且對應完整的耳顳神經！'}
+        ],
+        steps:[
+          '這是你解剖期末考第 13 題！A、B、C 全是表情肌運動。',
+          '只有 D 是腺體分泌，且題幹刻意留「耳顳神經完整」作為開關，直接選 D。'
+        ],
+        medNote:'兩個雷達（題幹開關＋三同選一異）指向同一個答案時，幾乎可以 100% 安心畫卡。'
+      },
+      {
+        id:66, cat:'G', tech:'overlap', lang:'zh', domain:'解剖/AI指紋', isTrapCalibration:false,
+        hint:'四欄直向統計眾數，抓出母本正解！',
+        stem:'關於 [[翼顎窩副交感路徑]] 的配對，下列哪一組最為正確？',
+        options:[
+          '[[CN VII]] — [[大岩神經]] — [[翼顎神經節]] — [[淚腺]]',
+          '[[CN IX]] — [[大岩神經]] — [[翼顎神經節]] — [[淚腺]]',
+          '[[CN VII]] — [[小岩神經]] — [[翼顎神經節]] — [[淚腺]]',
+          '[[CN VII]] — [[大岩神經]] — [[耳神經節]] — [[淚腺]]'
+        ],
+        answer:0,
+        highlights:[
+          {type:'matrix', label:'🧩 母本眾數交集', text:'CN VII(3) ∩ 大岩神經(3) ∩ 翼顎神經節(3) ∩ 淚腺(4) ＝ A'}
+        ],
+        steps:[
+          '四欄眾數分別是 CN VII、大岩神經、翼顎神經節、淚腺。',
+          'B、C、D 各偷改了一格，母本正解為 A。'
+        ],
+        medNote:'AI 輔助出題最常生成這種工整的四聯配對，眾數交集法對付 AI 題特別有效。'
+      },
+      {
+        id:67, cat:'G', tech:'tone', lang:'zh', domain:'AI出題指紋', isTrapCalibration:false,
+        hint:'觀察四個選項的「資訊完整度與定義結構」，這是 AI 出題最常見的長句指紋。',
+        stem:'關於 [[血腦屏障 (Blood-Brain Barrier)]] 的組織學構成與功能，下列敘述何者最為準確？',
+        options:[
+          '由紅血球直接堆疊而成。',
+          '主要由微血管內皮細胞間的緊密連接（Tight junctions）、基底膜與星狀膠細胞足突共同構成，可選擇性調節物質進入中樞神經。',
+          '完全阻擋氧氣與葡萄糖進入大腦。',
+          '僅存在於周邊神經系統中。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'hedge', label:'🤖 AI出題指紋', text:'B 具備「完整成分清單＋英文括號＋選擇性調節」的標準 AI 正解結構'}
+        ],
+        steps:[
+          'A、C、D 簡短敷衍且含明顯錯誤（阻擋氧氣、僅在周邊）。',
+          'B 資訊密度碾壓全場且用「主要、選擇性」，選 B。'
+        ],
+        medNote:'當 AI 幫老師出單選題時，正解常是結構最完整、最像教科書摘要的那一句。'
+      },
+      {
+        id:68, cat:'G', tech:'mirror', lang:'en', domain:'組織學/實戰', isTrapCalibration:false,
+        hint:'先刪極端項 C、D，再專心在對稱雙胞胎 A (Sertoli) 與 B (Leydig) 之間二選一！',
+        stem:'Regarding the [[blood-testis barrier]], which statement accurately describes its structural location?',
+        options:[
+          'Tight junctions between adjacent [[Sertoli cells]] divide the epithelium into basal and adluminal compartments.',
+          'Tight junctions between adjacent [[Leydig cells]] divide the epithelium into basal and adluminal compartments.',
+          'All [[spermatogonia]] are completely isolated outside the testis to prevent any immune contact.',
+          'The barrier is entirely absent in adult males and only appears during fetal life.'
+        ],
+        answer:0,
+        highlights:[
+          {type:'mirror', label:'🪞 對稱雙胞胎', text:'A 與 B 一字不差，僅差 Sertoli vs. Leydig'},
+          {type:'extreme', label:'🚨 極端淘汰', text:'C(All/completely outside), D(entirely absent/only)'}
+        ],
+        steps:[
+          '淘汰 C、D，鎖定 A 與 B。',
+          '曲細精管內形成屏障的支持細胞是 Sertoli cells（對應組織第 3 次第 21 題），選 A。'
+        ],
+        medNote:'實戰看到兩句幾乎一模一樣只差一個細胞名，直接鎖定那兩個二選一就對了。'
+      },
+      {
+        id:69, cat:'G', tech:'stem_odd', lang:'zh', domain:'解剖/錯誤強度', isTrapCalibration:true,
+        hint:'⚠️ 防雷校準：當兩個選項都覺得怪時，單選題要比的是「誰錯得最徹底（鐵錯 ＞ 曖昧）」！',
+        stem:'【⚠️ 防雷校準】下列哪一個構造【最不可能】經過上咽縮肌上方、頭顱底與咽壁之間的通道？',
+        options:[
+          '[[耳咽管 (Auditory tube)]]',
+          '[[腭帆提肌 (Levator veli palatini)]]',
+          '[[腭帆張肌 (Tensor veli palatini)]]（位置緊鄰此區，部分課本有爭議）',
+          '[[舌咽神經 (CN IX)]]（明確穿過上、中咽縮肌之間，完全不在此上方通道）'
+        ],
+        answer:3,
+        highlights:[
+          {type:'trap', label:'⚠️ 防雷校準：錯誤強度排序', text:'這就是你解剖期末第 41 題！別盯著有微瑕的 C 鑽牛角尖，要選 100% 鐵錯的 D！'}
+        ],
+        steps:[
+          '理解派最常吃虧在「太執著課本邊角爭議（C）」，卻放過明顯鐵錯的 D。',
+          '單選題永遠做「錯誤強度排序」：鐵錯 (D) ＞ 曖昧可疑 (C) ＞ 正確 (A/B)。',
+          '果斷選 D！'
+        ],
+        medNote:'防雷心法：單選題不是找完美真理，而是對準「錯誤最徹底、最像出題者預設答案」的那一項。'
+      },
+      {
+        id:70, cat:'G', tech:'tone', lang:'zh', domain:'組織學/防雷反例', isTrapCalibration:true,
+        hint:'⚠️ 反直覺防雷題！請小心：不要無腦刪掉「完全沒有」，先確認這是醫學定義鐵律！',
+        stem:'【⚠️ 反直覺防雷題】關於人體 [[透明軟骨 (Hyaline cartilage)]] 的組織學特性，下列何者【正確】？',
+        options:[
+          '其基質內通常分布著豐富且密集的微血管網以供應養分。',
+          '軟骨組織是一個完全沒有血管（avascular）的結構，仰賴擴散獲得養分。',
+          '其再生能力通常非常旺盛，受損後多半能迅速完整癒合。',
+          '其細胞外基質主要由第一型膠原蛋白（Type I collagen）構成。'
+        ],
+        answer:1,
+        highlights:[
+          {type:'trap', label:'⚠️ 防雷反例警告', text:'正解 B 故意用了極端詞「完全沒有」，而錯選項 A、C 故意裝了「通常／多半」！'}
+        ],
+        steps:[
+          '如果你無腦套用「看到完全沒有就刪、看到通常就選」，這題就會直接翻車！',
+          '軟骨無血管（avascular）是鐵打的組織學定義（對應組織第 1 次第 50 題）。',
+          '牢記最高原則：**確定的醫學鐵律永遠大於語氣技巧**！選 B。'
+        ],
+        medNote:'防雷紅線 #1：遇到「軟骨無血管、上皮無血管、成熟紅血球無核」這類鐵律，絕對不可用極端詞規則誤殺！'
+      },
+      {
+        id:71, cat:'G', tech:'tone', lang:'en', domain:'組織學/防雷反例', isTrapCalibration:true,
+        hint:'⚠️ Trap Calibration! Do NOT blindly eliminate "completely / exclusively" when it states a hard biological fact!',
+        stem:'【⚠️ Trap Calibration】Which statement about [[mature human erythrocytes (RBCs)]] is【CORRECT】?',
+        options:[
+          'They typically contain a large multilobed nucleus for protein synthesis.',
+          'They generally possess abundant mitochondria for aerobic respiration.',
+          'They completely lack a nucleus and mitochondria, relying exclusively on anaerobic glycolysis.',
+          'They usually divide by mitosis inside the peripheral bloodstream.'
+        ],
+        answer:2,
+        highlights:[
+          {type:'trap', label:'⚠️ 防雷反例警告', text:'正解 C 疊了 completely / exclusively，卻是 100% 正確的生理事實！'}
+        ],
+        steps:[
+          'A、B、D 故意放了 typically / generally / usually 當誘餌。',
+          '成熟紅血球完全無核、無粒線體、僅靠無氧糖解是醫學鐵律（組織第 1 次第 24 題）。',
+          '盲解雷達只用在「真的不會」的題目，絕不用來推翻你已經懂的知識！選 C。'
+        ],
+        medNote:'防雷紅線 #2：你有 85–90 分的醫學底子，先用知識答題；卡關時才開雷達當保險。'
+      },
+      {
+        id:72, cat:'G', tech:'scale_root', lang:'zh', domain:'組織學/防雷反例', isTrapCalibration:true,
+        hint:'⚠️ 防雷校準：不要迷信「三短一長選最長」，檢查哪個選項才真正回答題幹問的對象！',
+        stem:'【⚠️ 防雷校準】在 [[骨骼肌肌纖維]] 中，收縮的基本功能單位為何？',
+        options:[
+          '[[肌節 (Sarcomere)]]',
+          '位於肌纖維表面並負責傳遞動作電位進入細胞深處的 [[橫小管系統 (T-tubule)]]',
+          '包圍在肌原纖維周圍且專門負責儲存與釋放鈣離子的 [[肌漿網 (Sarcoplasmic reticulum)]]',
+          '由多條粗細肌絲平行排列組成的長條狀胞器 [[肌原纖維 (Myofibril)]]'
+        ],
+        answer:0,
+        highlights:[
+          {type:'trap', label:'⚠️ 防雷校準：最短正解', text:'不能無腦選最長！出題者故意幫錯選項加長註解，正解反而是最簡短的 A！'}
+        ],
+        steps:[
+          '「三短一長選最長」是網路最常翻車的迷思。',
+          '收縮的基本功能單位就是肌節（Sarcomere，對應組織第 1 次第 38 題），選 A。'
+        ],
+        medNote:'防雷紅線 #3：字數長短永遠只是最弱的參考，優先級遠低於題幹開關、首尾錨點與學科知識。'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = 'blind_radar_v2_state';
+    const THEME_KEY = 'blind_radar_v2_theme';
+
+    let state = {
+      history: {},       // { [qId]: { correct: bool, blackoutWin: bool, blackoutTried: bool, lastChoice: num } }
+      roadmapDone: {},   // { w1: true, ... }
+      streak: 0,
+      bestStreak: 0,
+      blackout: false,
+      speed: false,
+      revealOrig: false,
+      queue: [],
+      idx: 0,
+      answeredCur: false,
+      pickedCur: null,
+      timerId: null,
+      timeLeft: 20.0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.history = d.history || {};
+          state.roadmapDone = d.roadmapDone || {};
+          state.streak = d.streak || 0;
+          state.bestStreak = d.bestStreak || 0;
+        }
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+        setTheme(savedTheme, false);
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          history: state.history,
+          roadmapDone: state.roadmapDone,
+          streak: state.streak,
+          bestStreak: state.bestStreak
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. DARK / LIGHT THEME ENGINE
+    // =========================================================================
+    function setTheme(theme, persist = true) {
+      const t = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === t);
+      });
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 5. BLACKOUT PARSER & HELPERS
+    // =========================================================================
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function buildTermMap(q) {
+      const map = new Map();
+      let n = 1;
+      const re = /\[\[(.*?)\]\]/g;
+      const scan = (txt) => {
+        let m;
+        while ((m = re.exec(txt)) !== null) {
+          const k = m[1].trim();
+          if (!map.has(k)) map.set(k, n++);
+        }
+      };
+      scan(q.stem);
+      q.options.forEach(scan);
+      return map;
+    }
+
+    function renderTerms(txt, map, blackout, revealed) {
+      return txt.replace(/\[\[(.*?)\]\]/g, (_, raw) => {
+        const k = raw.trim();
+        const id = map.get(k) || '?';
+        if (blackout && !revealed) {
+          return `<span class="redacted-pill">██ 術語 #${id} ██</span>`;
+        }
+        if (blackout && revealed) {
+          return `<span class="term-revealed">${esc(k)}</span>`;
+        }
+        return `<strong>${esc(k)}</strong>`;
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 6. TABS & DASHBOARD RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      stopTimer();
+      ['dashboard','quiz','manual','roadmap'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'quiz') {
+        if (state.queue.length === 0) applyFilters();
+        else renderQuestion();
+      }
+      if (tab === 'manual') renderManual();
+      if (tab === 'roadmap') renderRoadmap();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDashboard() {
+      const entries = Object.values(state.history);
+      const solved = entries.length;
+      const correct = entries.filter(e => e.correct).length;
+      const wrongCnt = entries.filter(e => !e.correct).length;
+
+      const orderQs = QUESTIONS.filter(q => q.cat === 'D' || q.cat === 'E' || q.matrixType);
+      const orderSolved = orderQs.filter(q => state.history[q.id]);
+      const orderCorrect = orderSolved.filter(q => state.history[q.id].correct);
+
+      const blackTried = entries.filter(e => e.blackoutTried);
+      const blackWins = blackTried.filter(e => e.blackoutWin);
+
+      document.getElementById('st-solved').textContent = solved;
+      document.getElementById('st-solved-bar').style.width = `${(solved / QUESTIONS.length) * 100}%`;
+      document.getElementById('st-acc').textContent = solved ? `${Math.round(correct / solved * 100)}%` : '--%';
+      document.getElementById('st-order-acc').textContent = orderSolved.length ? `${Math.round(orderCorrect.length / orderSolved.length * 100)}%` : '--%';
+      document.getElementById('st-order-sub').textContent = orderSolved.length ? `已答對 ${orderCorrect.length}/${orderSolved.length} 題` : '尚無排序/組合紀錄';
+      document.getElementById('st-black-acc').textContent = blackTried.length ? `${Math.round(blackWins.length / blackTried.length * 100)}%` : '--%';
+      document.getElementById('st-black-sub').textContent = blackTried.length ? `塗黑答對 ${blackWins.length}/${blackTried.length} 題` : '尚無塗黑紀錄';
+      document.getElementById('st-streak').textContent = state.streak;
+      document.getElementById('st-best-streak').textContent = state.bestStreak;
+      document.getElementById('dash-wrong-cnt').textContent = wrongCnt;
+
+      const renderRadarGroup = (groupName, elId) => {
+        const list = Object.values(RADARS).filter(r => r.group === groupName);
+        document.getElementById(elId).innerHTML = list.map(r => {
+          const qs = QUESTIONS.filter(q => q.tech === r.id);
+          const s = qs.filter(q => state.history[q.id]).length;
+          const c = qs.filter(q => state.history[q.id]?.correct).length;
+          const pct = s ? Math.round(c / s * 100) : 0;
+          return `
+            <div class="skill-item">
+              <div class="skill-row">
+                <div>
+                  <div class="skill-name">${r.icon} ${r.name}</div>
+                  <div class="skill-meta">已練 ${s}/${qs.length} 題 · 正確率 ${s ? pct + '%' : '--'}</div>
+                </div>
+                <button class="btn-sm" onclick="launchRadar('${r.id}')">特訓</button>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${pct>=70?'var(--emerald)':'var(--accent)'}"></div></div>
+            </div>
+          `;
+        }).join('');
+      };
+      renderRadarGroup('narrative', 'radar-narrative-list');
+      renderRadarGroup('order', 'radar-order-list');
+    }
+
+    function renderManual() {
+      document.getElementById('manual-grid').innerHTML = Object.values(RADARS).map(r => `
+        <div class="manual-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="tag ${r.group==='order'?'tag-accent':'tag-violet'}">${r.icon} ${r.name}</span>
+              <span style="font-size:11px;color:var(--text-muted)">${r.group==='order'?'排序/組合':'敘述題'}</span>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:var(--text-sub);">${r.desc}</p>
+          </div>
+          <div style="text-align:right;">
+            <button class="btn-sm" onclick="launchRadar('${r.id}')">立即練習此雷達 →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoadmap() {
+      document.getElementById('roadmap-grid').innerHTML = ROADMAP_WEEKS.map(w => {
+        const checked = !!state.roadmapDone[w.id];
+        return `
+          <div class="week-card">
+            <div>
+              <div class="tag tag-accent" style="margin-bottom:6px;">${w.title}</div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:4px;">${w.sub}</div>
+              <p style="margin:0;font-size:13px;color:var(--text-sub);">${w.goal}</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);">
+              <label class="check-row">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoadmap('${w.id}', this.checked)" />
+                <span>${checked ? '已完成' : '標記完成'}</span>
+              </label>
+              <button class="btn-sm" onclick="runRoadmapAction('${w.id}')">進入練習 →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleRoadmap(id, val) {
+      state.roadmapDone[id] = val;
+      saveState();
+      renderRoadmap();
+    }
+
+    function runRoadmapAction(id) {
+      const w = ROADMAP_WEEKS.find(x => x.id === id);
+      if (w) w.action();
+    }
+
+    // =========================================================================
+    // 7. QUICK LAUNCHERS & FILTERS
+    // =========================================================================
+    function startQuick(mode) {
+      document.getElementById('flt-cat').value = 'all';
+      document.getElementById('flt-tech').value = 'all';
+      let list = [...QUESTIONS];
+      let label = '';
+
+      if (mode === 'order_combo') {
+        list = list.filter(q => q.cat === 'D' || q.cat === 'E');
+        label = '🔢 排列順序＆組合題專攻 (18題)';
+      } else if (mode === 'blackout') {
+        if (!state.blackout) toggleBlackout(true);
+        list = shuffleArr(list).slice(0, 15);
+        label = '🕶️ 全塗黑盲解挑戰 (15題)';
+      } else if (mode === 'martian') {
+        document.getElementById('flt-cat').value = 'F';
+        list = list.filter(q => q.cat === 'F');
+        label = '👽 全火星文零知識 (10題)';
+      } else if (mode === 'trap') {
+        document.getElementById('flt-cat').value = 'G';
+        list = list.filter(q => q.cat === 'G');
+        label = '⚠️ 醫學防雷校準 (8題)';
+      } else if (mode === 'random10') {
+        const unseen = list.filter(q => !state.history[q.id]);
+        const wrong = list.filter(q => state.history[q.id] && !state.history[q.id].correct);
+        const rest = list.filter(q => state.history[q.id]?.correct);
+        list = [...shuffleArr(wrong), ...shuffleArr(unseen), ...shuffleArr(rest)].slice(0, 10);
+        label = '🚀 隨機綜合 10 題';
+      } else if (mode === 'speed') {
+        if (!state.speed) toggleSpeed(true);
+        list = shuffleArr(list).slice(0, 12);
+        label = '⏱️ 20秒限時衝刺 (12題)';
+      } else if (mode === 'wrong') {
+        list = list.filter(q => state.history[q.id] && !state.history[q.id].correct);
+        if (list.length === 0) {
+          showToast('🎉 目前沒有錯題！改派 10 題隨機挑戰');
+          list = shuffleArr([...QUESTIONS]).slice(0, 10);
+          label = '🚀 隨機 10 題';
+        } else {
+          label = `❌ 錯題急救本 (${list.length}題)`;
+        }
+      }
+
+      state.queue = list;
+      state.idx = 0;
+      document.getElementById('session-label').textContent = label;
+      switchTab('quiz');
+    }
+
+    function launchCategory(cat) {
+      document.getElementById('flt-cat').value = cat;
+      document.getElementById('flt-tech').value = 'all';
+      applyFilters();
+      switchTab('quiz');
+    }
+
+    function launchRadar(techId) {
+      document.getElementById('flt-cat').value = 'all';
+      document.getElementById('flt-tech').value = techId;
+      applyFilters();
+      switchTab('quiz');
+    }
+
+    function drillWeakestRadar() {
+      let weak = 'tone';
+      let minScore = 999;
+      Object.keys(RADARS).forEach(id => {
+        const qs = QUESTIONS.filter(q => q.tech === id);
+        const s = qs.filter(q => state.history[q.id]).length;
+        const c = qs.filter(q => state.history[q.id]?.correct).length;
+        const score = s === 0 ? -1 : c / s;
+        if (score < minScore) { minScore = score; weak = id; }
+      });
+      launchRadar(weak);
+    }
+
+    function applyFilters() {
+      const cat = document.getElementById('flt-cat').value;
+      const tech = document.getElementById('flt-tech').value;
+      let res = QUESTIONS.filter(q => {
+        if (cat !== 'all' && q.cat !== cat) return false;
+        if (tech !== 'all' && q.tech !== tech) return false;
+        return true;
+      });
+      if (res.length === 0) {
+        res = [...QUESTIONS];
+        showToast('無符合條件，已顯示全部 72 題');
+      }
+      state.queue = res;
+      state.idx = 0;
+      document.getElementById('session-label').textContent = `篩選佇列：${res.length} 題`;
+      renderQuestion();
+    }
+
+    function shuffleQueue() {
+      state.queue = shuffleArr(state.queue);
+      state.idx = 0;
+      renderQuestion();
+      showToast('🔀 已隨機打亂目前題組');
+    }
+
+    // =========================================================================
+    // 8. QUIZ ARENA, TIMER, NAVIGATOR & FREQUENCY MATRIX
+    // =========================================================================
+    function toggleBlackout(force) {
+      state.blackout = typeof force === 'boolean' ? force : !state.blackout;
+      const btn = document.getElementById('btn-blackout');
+      btn.classList.toggle('on-dark', state.blackout);
+      document.getElementById('lbl-blackout').textContent = state.blackout ? 'ON' : 'OFF';
+      if (document.getElementById('view-quiz').classList.contains('active')) renderQText();
+    }
+
+    function toggleSpeed(force) {
+      state.speed = typeof force === 'boolean' ? force : !state.speed;
+      const btn = document.getElementById('btn-speed');
+      btn.classList.toggle('on-amber', state.speed);
+      document.getElementById('lbl-speed').textContent = state.speed ? 'ON' : 'OFF';
+      if (state.speed && !state.answeredCur && document.getElementById('view-quiz').classList.contains('active')) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+    }
+
+    function toggleNavigator() {
+      document.getElementById('nav-drawer').classList.toggle('open');
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      document.getElementById('nav-pos-text').textContent = `${state.idx + 1}/${state.queue.length}`;
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = state.queue.map((q, i) => {
+        const h = state.history[q.id];
+        let cls = 'q-dot';
+        if (h) cls += h.correct ? ' st-ok' : ' st-no';
+        if (i === state.idx) cls += ' current';
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function jumpTo(i) {
+      state.idx = i;
+      renderQuestion();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timeLeft = 20.0;
+      const box = document.getElementById('timer-box');
+      const fill = document.getElementById('timer-fill');
+      const sec = document.getElementById('timer-sec');
+      box.classList.add('show');
+      fill.style.width = '100%';
+      fill.style.background = 'var(--accent)';
+      sec.textContent = '20.0s';
+
+      state.timerId = setInterval(() => {
+        state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+        fill.style.width = `${(state.timeLeft / 20) * 100}%`;
+        sec.textContent = `${state.timeLeft.toFixed(1)}s`;
+        if (state.timeLeft <= 5) fill.style.background = 'var(--rose)';
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          if (!state.answeredCur) pickOption(-1);
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+      if (!state.speed) document.getElementById('timer-box').classList.remove('show');
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      const q = state.queue[state.idx];
+      if (!q) return;
+
+      state.answeredCur = false;
+      state.pickedCur = null;
+      state.revealOrig = false;
+
+      document.getElementById('q-id-lbl').textContent = `#${String(q.id).padStart(2, '0')}`;
+      document.getElementById('btn-prev').disabled = state.idx === 0;
+      document.getElementById('btn-next').textContent = state.idx === state.queue.length - 1 ? '完成回儀表板 🏁' : '下一題 →';
+      document.getElementById('btn-reveal').style.display = 'none';
+      document.getElementById('hint-box').classList.remove('show');
+      document.getElementById('xray-card').classList.remove('show', 'win', 'lose');
+
+      const catNames = { A:'類別A 語氣', B:'類別B 對稱/交集', C:'類別C 開關/三同', D:'🔢 排列順序', E:'🔢 數字組合', F:'👽 火星文', G:'⚠️ 防雷校準' };
+      document.getElementById('q-tags').innerHTML = `
+        <span class="tag tag-accent">${catNames[q.cat] || q.cat}</span>
+        <span class="tag">${q.domain}</span>
+        <span class="tag">${q.lang === 'en' ? '🇬🇧 EN' : '🇹🇼 中文'}</span>
+        ${q.isTrapCalibration ? '<span class="tag tag-amber">⚠️ 防雷校準題</span>' : ''}
+      `;
+
+      renderNavigator();
+      renderQText();
+      if (state.speed) startTimer();
+    }
+
+    function renderQText() {
+      const q = state.queue[state.idx];
+      if (!q) return;
+      const map = buildTermMap(q);
+      document.getElementById('q-stem').innerHTML = renderTerms(q.stem, map, state.blackout, state.revealOrig);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('q-options').innerHTML = q.options.map((opt, i) => {
+        let cls = 'opt-btn';
+        if (state.answeredCur) {
+          if (i === q.answer) cls += ' is-correct';
+          else if (i === state.pickedCur) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        return `
+          <button class="${cls}" ${state.answeredCur ? 'disabled' : ''} onclick="pickOption(${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span style="flex:1;">${renderTerms(opt, map, state.blackout, state.revealOrig)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleHint() {
+      const q = state.queue[state.idx];
+      const box = document.getElementById('hint-box');
+      if (box.classList.contains('show')) {
+        box.classList.remove('show');
+      } else {
+        box.innerHTML = `<strong>💡 答前雷達提示（不破題）：</strong>${esc(q.hint)}`;
+        box.classList.add('show');
+      }
+    }
+
+    function toggleReveal() {
+      state.revealOrig = !state.revealOrig;
+      document.getElementById('btn-reveal').textContent = state.revealOrig ? '🕶️ 恢復塗黑' : '👁️ 對照原文';
+      renderQText();
+    }
+
+    function pickOption(i) {
+      if (state.answeredCur) return;
+      stopTimer();
+      state.answeredCur = true;
+      state.pickedCur = i;
+
+      const q = state.queue[state.idx];
+      const ok = i === q.answer;
+
+      if (ok) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      const prev = state.history[q.id] || {};
+      state.history[q.id] = {
+        correct: ok,
+        blackoutTried: prev.blackoutTried || state.blackout,
+        blackoutWin: prev.blackoutWin || (state.blackout && ok),
+        lastChoice: i
+      };
+      saveState();
+
+      if (state.blackout) {
+        const rb = document.getElementById('btn-reveal');
+        rb.style.display = 'inline-block';
+        rb.textContent = '👁️ 對照原文';
+      }
+
+      renderQText();
+      renderNavigator();
+      renderXray(q, ok, i === -1);
+    }
+
+    function renderXray(q, ok, isTimeout) {
+      const card = document.getElementById('xray-card');
+      const radar = RADARS[q.tech];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      card.classList.remove('win', 'lose');
+      card.classList.add('show', ok ? 'win' : 'lose');
+
+      document.getElementById('xray-banner').innerHTML = `
+        <span>${ok ? '✅ 破題成功！' : (isTimeout ? '⏱️ 時間到！來看看這題的破綻' : '❌ 差一點！立刻用 X 光透視出題結構')}</span>
+        <span style="font-size:13px;">正確答案：(${letters[q.answer]}) · ${radar.icon} ${radar.name}</span>
+      `;
+
+      document.getElementById('xray-hls').innerHTML = q.highlights.map(h => `
+        <div class="hl-chip ${h.type}"><strong>${h.label}：</strong>${esc(h.text)}</div>
+      `).join('');
+
+      // Automatic Frequency Matrix for Ordering (D) & Combo (E)
+      const matEl = document.getElementById('xray-matrix');
+      if (q.matrixType === 'order') {
+        matEl.style.display = 'block';
+        matEl.innerHTML = buildOrderMatrixHTML(q);
+      } else if (q.matrixType === 'combo') {
+        matEl.style.display = 'block';
+        matEl.innerHTML = buildComboMatrixHTML(q);
+      } else {
+        matEl.style.display = 'none';
+      }
+
+      document.getElementById('xray-steps').innerHTML = q.steps.map(s => `<li>${esc(s)}</li>`).join('');
+      document.getElementById('xray-med').textContent = q.medNote;
+    }
+
+    // =========================================================================
+    // 9. AUTO FREQUENCY MATRIX GENERATORS (ORDERING & COMBO)
+    // =========================================================================
+    function buildOrderMatrixHTML(q) {
+      const seqs = q.options.map(opt => (opt.match(/\d+/g) || []).map(Number));
+      const headCount = {};
+      const tailCount = {};
+      const allNums = new Set();
+      seqs.forEach(s => {
+        if (s.length) {
+          headCount[s[0]] = (headCount[s[0]] || 0) + 1;
+          tailCount[s[s.length - 1]] = (tailCount[s[s.length - 1]] || 0) + 1;
+          s.forEach(n => allNums.add(n));
+        }
+      });
+
+      const maxHead = Math.max(...Object.values(headCount));
+      const maxTail = Math.max(...Object.values(tailCount));
+      const nums = Array.from(allNums).sort((a,b) => a - b);
+      const len = seqs[0]?.length || 4;
+
+      const headPills = Object.entries(headCount).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+        `<span class="freq-pill ${v===maxHead && v>=2 ? 'top':''}">編號 ${k}：${v}次${v===maxHead && v>=2 ?' ★最高':''}</span>`
+      ).join('');
+      const tailPills = Object.entries(tailCount).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+        `<span class="freq-pill ${v===maxTail && v>=2 ? 'top':''}">編號 ${k}：${v}次${v===maxTail && v>=2 ?' ★最高':''}</span>`
+      ).join('');
+
+      let rows = nums.map(n => {
+        let cells = '';
+        for (let pos = 0; pos < len; pos++) {
+          const cnt = seqs.filter(s => s[pos] === n).length;
+          const cls = cnt >= 2 ? 'cell-hit' : (cnt === 0 ? 'cell-skip' : '');
+          cells += `<td class="${cls}">${cnt > 0 ? cnt + '次' : '-'}</td>`;
+        }
+        return `<tr><td><strong>編號 ${n}</strong></td>${cells}</tr>`;
+      }).join('');
+
+      let ths = '';
+      for (let p = 1; p <= len; p++) ths += `<th>第 ${p} 位${p===1?'(頭)':(p===len?'(尾)':'')}</th>`;
+
+      return `
+        <div class="steps-title" style="color:var(--accent);margin-bottom:10px;">📊 排序題「首尾錨點＆位置分佈」自動透視矩陣</div>
+        <div class="matrix-grid-2">
+          <div class="anchor-card">
+            <div class="anchor-title">⚓ 開頭編號出現次數（Head Anchor）</div>
+            <div class="freq-pills">${headPills}</div>
+          </div>
+          <div class="anchor-card">
+            <div class="anchor-title">⚓ 結尾編號出現次數（Tail Anchor）</div>
+            <div class="freq-pills">${tailPills}</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead><tr><th>項目編號</th>${ths}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildComboMatrixHTML(q) {
+      const sets = q.options.map(opt => new Set((opt.match(/\d+/g) || []).map(Number)));
+      const allNums = new Set();
+      sets.forEach(s => s.forEach(n => allNums.add(n)));
+      const nums = Array.from(allNums).sort((a,b) => a - b);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const rows = nums.map(n => {
+        const cnt = sets.filter(s => s.has(n)).length;
+        let role = '';
+        let roleCls = '';
+        if (cnt === 4) { role = '全共有（直接跳過）'; roleCls = 'cell-skip'; }
+        else if (cnt === 3) { role = '🔥 關鍵樞紐項（驗它秒殺）'; roleCls = 'cell-pivot'; }
+        else if (cnt === 2) { role = '⚖️ 50/50 分水嶺'; roleCls = 'cell-hit'; }
+        else { role = '低頻孤立項'; roleCls = 'cell-skip'; }
+
+        const optCells = sets.map(s => `<td>${s.has(n) ? '✅' : '—'}</td>`).join('');
+        return `<tr><td><strong>編號 ${n}</strong></td>${optCells}<td><strong>${cnt}/4</strong></td><td class="${roleCls}">${role}</td></tr>`;
+      }).join('');
+
+      return `
+        <div class="steps-title" style="color:var(--accent);margin-bottom:10px;">📊 組合題「樞紐編號分佈」自動透視矩陣</div>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr><th>敘述編號</th><th>(A)</th><th>(B)</th><th>(C)</th><th>(D)</th><th>頻率</th><th>戰略角色</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function nextQ() {
+      if (state.idx < state.queue.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        switchTab('dashboard');
+      }
+    }
+
+    function prevQ() {
+      if (state.idx > 0) {
+        state.idx -= 1;
+        renderQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 10. EXPORT / IMPORT / RESET & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function exportProgressJSON() {
+      const data = JSON.stringify({
+        version: 'v2',
+        exportedAt: new Date().toISOString(),
+        history: state.history,
+        roadmapDone: state.roadmapDone,
+        streak: state.streak,
+        bestStreak: state.bestStreak
+      }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'blind_radar_v2_progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📥 已下載進度備份檔');
+    }
+
+    function importProgressJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.history) state.history = d.history;
+          if (d.roadmapDone) state.roadmapDone = d.roadmapDone;
+          if (typeof d.streak === 'number') state.streak = d.streak;
+          if (typeof d.bestStreak === 'number') state.bestStreak = d.bestStreak;
+          saveState();
+          renderDashboard();
+          showToast('✅ 進度匯入成功！');
+        } catch (err) {
+          showToast('❌ 檔案格式錯誤，匯入失敗');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.add('open'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.remove('open'); }
+    function confirmReset() {
+      state.history = {};
+      state.roadmapDone = {};
+      state.streak = 0;
+      state.bestStreak = 0;
+      saveState();
+      closeResetModal();
+      renderDashboard();
+      showToast('🗑️ 已清空所有學習進度');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('view-quiz').classList.contains('active')) return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (!state.answeredCur) {
+        if (k === '1' || k === 'a') pickOption(0);
+        else if (k === '2') pickOption(1);
+        else if (k === '3' || k === 'c') pickOption(2);
+        else if (k === '4' || k === 'd') pickOption(3);
+      }
+      if (k === 'b') {
+        toggleBlackout();
+      } else if (k === 'enter' && state.answeredCur) {
+        e.preventDefault();
+        nextQ();
+      }
+    });
+
+    window.onload = function () {
+      loadState();
+      state.queue = [...QUESTIONS];
+      renderDashboard();
+    };
+  </script>
+</body>
+</html>
