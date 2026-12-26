@@ -202,6 +202,10 @@
           <button onclick="switchTab('vault')" id="tab-vault" class="px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">🧠 口訣＆備份</button>
         </nav>
 
+        <button onclick="openSaveSyncModal(true)" id="btn-global-save" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition flex items-center gap-1 hover:opacity-90 shadow-sm" style="background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border);" title="隨時立即存檔，並開啟手機↔電腦跨裝置同步 (Ctrl+S)">
+          <span>💾</span><span id="btn-global-save-lbl">儲存／同步</span>
+        </button>
+
         <div class="inline-flex items-center p-0.5 rounded-xl t-soft border" style="border-color: var(--border-strong);">
           <button data-theme-btn="light" onclick="setTheme('light')" class="px-2 py-1 rounded-lg text-xs font-bold transition">☀️ 淺</button>
           <button data-theme-btn="dark" onclick="setTheme('dark')" class="px-2 py-1 rounded-lg text-xs font-bold transition">🌙 深</button>
@@ -693,6 +697,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="toggleVaultCloze()" id="btn-vault-cloze" class="px-3 py-1.5 rounded-xl text-xs font-extrabold t-soft">🫣 遮字自測：OFF</button>
+          <button onclick="openSaveSyncModal(true)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500">💾 跨裝置同步碼</button>
           <button onclick="exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500">📥 匯出 JSON</button>
           <button onclick="document.getElementById('json-upload').click()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold t-soft">📤 匯入 JSON</button>
           <input type="file" id="json-upload" accept=".json" class="hidden" onchange="importJSON(event)" />
@@ -703,6 +708,59 @@
       <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
   </main>
+
+  <!-- Save & Cross-Device Sync Modal -->
+  <div id="save-sync-modal" onclick="if(event.target===this) closeSaveSyncModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="t-card rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 fade-in my-auto border-2" style="border-color: var(--emerald-border);">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2"><span>💾</span><span>隨時儲存 ＆ 跨裝置同步（手機 ↔ 電腦）</span></h3>
+          <p class="text-[11px] t-muted mt-0.5">單檔網頁資料存在各裝置瀏覽器本機，不會自動跨裝置同步；換裝置前按一下複製同步碼即可 10 秒無縫銜接。</p>
+        </div>
+        <button onclick="closeSaveSyncModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold t-soft shrink-0">✕ 關閉</button>
+      </div>
+
+      <!-- Local Save Status -->
+      <div class="p-3.5 rounded-xl border space-y-2" style="background: var(--emerald-bg); border-color: var(--emerald-border);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-extrabold" style="color: var(--emerald);" id="sync-status-line">✅ 本機已存檔</div>
+          <button onclick="quickSaveNow(true)" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm">💾 立即再次存檔</button>
+        </div>
+        <div class="text-[11px] t-sub" id="sync-stats-line">正在讀取目前進度統計...</div>
+        <div id="sync-resume-row" class="hidden pt-1 flex items-center justify-between gap-2 border-t" style="border-color: var(--emerald-border);">
+          <span class="text-[11px] font-bold" id="sync-lastq-lbl">上次停在：#01</span>
+          <button onclick="resumeLastQuestion()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold t-card hover:opacity-85">▶️ 直接跳回這題</button>
+        </div>
+      </div>
+
+      <!-- Sync Code Section (Phone <-> PC) -->
+      <div class="p-4 rounded-xl t-soft space-y-2.5 border" style="border-color: var(--accent-border);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-extrabold" style="color: var(--accent);">📱↔💻 方式一：超短進度同步碼（LINE／備忘錄互傳最快）</div>
+          <label class="inline-flex items-center gap-1.5 text-[11px] t-muted cursor-pointer">
+            <input type="checkbox" id="sync-include-chat" onchange="refreshSyncCodePreview()" />
+            <span>含 Gemini 對話</span>
+          </label>
+        </div>
+
+        <textarea id="sync-code-box" rows="3" placeholder="按下方「📋 複製我的進度同步碼」產生代碼；或把另一台裝置的同步碼貼在這裡後按「📥 載入並合併」..." class="w-full rounded-xl p-2.5 text-[11px] font-mono t-input break-all"></textarea>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="copySyncCode()" class="py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm">📋 一鍵複製我的進度同步碼</button>
+          <button onclick="importSyncCode()" class="py-2 px-3 rounded-xl text-xs font-extrabold text-white bg-sky-600 hover:bg-sky-500 shadow-sm">📥 載入貼上的同步碼（智慧合併）</button>
+        </div>
+      </div>
+
+      <!-- JSON File Backup Section -->
+      <div class="p-3.5 rounded-xl t-soft flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold t-sub">📁 方式二：JSON 完整備份檔</div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500">📥 下載 JSON</button>
+          <button onclick="document.getElementById('json-upload').click()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold t-card border" style="border-color: var(--border-strong);">📤 匯入 JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Reset Confirmation Modal -->
   <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
@@ -1331,6 +1389,8 @@
       theme: 'dark',
       twoStepOn: true,
       maskLevel: 0,
+      lastSavedAt: null,
+      lastQId: null,
       // Runtime
       mode: 'practice',  // 'practice' | 'battle'
       sessionQueue: [],
@@ -1384,11 +1444,14 @@
           state.theme = d.theme || 'dark';
           if (typeof d.twoStepOn === 'boolean') state.twoStepOn = d.twoStepOn;
           if (typeof d.maskLevel === 'number') state.maskLevel = d.maskLevel;
+          if (d.lastSavedAt) state.lastSavedAt = d.lastSavedAt;
+          if (d.lastQId !== undefined && d.lastQId !== null) state.lastQId = d.lastQId;
         }
       } catch (e) {}
     }
 
-    function saveState() {
+    function saveState(manual = false) {
+      state.lastSavedAt = new Date().toISOString();
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({
           mastery: state.mastery,
@@ -1400,9 +1463,16 @@
           lastBattlePnl: state.lastBattlePnl,
           theme: state.theme,
           twoStepOn: state.twoStepOn,
-          maskLevel: state.maskLevel
+          maskLevel: state.maskLevel,
+          lastSavedAt: state.lastSavedAt,
+          lastQId: state.lastQId
         }));
-      } catch (e) {}
+        if (manual) flashGlobalSaveBtn();
+        return true;
+      } catch (e) {
+        if (manual) showToast('⚠️ 瀏覽器本機儲存空間受限，請改用「複製同步碼」或「下載 JSON」備份！');
+        return false;
+      }
     }
 
     // =========================================================================
@@ -1826,6 +1896,10 @@
       const q = state.sessionQueue[state.currentIdx];
       if (!q) return;
 
+      if (state.mode === 'practice') {
+        state.lastQId = q.id;
+        saveState(false);
+      }
       state.qStartTime = Date.now();
       state.struckSet = new Set();
       state.chosenRadar = null;
@@ -2810,19 +2884,221 @@ D. 絲球體系膜細胞
       `).join('');
     }
 
+    function formatSavedTime(iso) {
+      if (!iso) return '尚未手動存檔';
+      try {
+        const dt = new Date(iso);
+        const hh = String(dt.getHours()).padStart(2, '0');
+        const mm = String(dt.getMinutes()).padStart(2, '0');
+        const ss = String(dt.getSeconds()).padStart(2, '0');
+        return `${hh}:${mm}:${ss}`;
+      } catch (e) { return '剛剛'; }
+    }
+
+    function flashGlobalSaveBtn() {
+      const lbl = document.getElementById('btn-global-save-lbl');
+      if (!lbl) return;
+      const t = formatSavedTime(state.lastSavedAt).slice(0, 5);
+      lbl.textContent = `已存 ${t}`;
+      clearTimeout(lbl._t);
+      lbl._t = setTimeout(() => { lbl.textContent = '儲存／同步'; }, 2200);
+    }
+
+    function buildBackupPayload(includeChat = true) {
+      const payload = {
+        version: 'v4.3',
+        exportedAt: new Date().toISOString(),
+        mastery: state.mastery,
+        radarStats: state.radarStats,
+        customQuestions: state.customQuestions,
+        ramCards: state.ramCards,
+        factoryDone: state.factoryDone,
+        lastBattlePnl: state.lastBattlePnl,
+        lastQId: state.lastQId,
+        theme: state.theme,
+        twoStepOn: state.twoStepOn,
+        maskLevel: state.maskLevel
+      };
+      if (includeChat) payload.chatThreads = state.chatThreads;
+      return payload;
+    }
+
+    function encodeSyncCode(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return 'RADAR4:' + btoa(bin);
+    }
+
+    function decodeSyncCode(raw) {
+      const txt = (raw || '').trim();
+      if (!txt) throw new Error('empty');
+      if (txt.startsWith('{')) return JSON.parse(txt);
+      const b64 = txt.replace(/^RADAR4:/i, '').replace(/\s+/g, '');
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function mergeImportedData(d) {
+      if (!d || typeof d !== 'object') throw new Error('invalid');
+      if (d.mastery && typeof d.mastery === 'object') {
+        Object.entries(d.mastery).forEach(([k, v]) => {
+          const cur = state.mastery[k];
+          if (!cur || (v.attempts || 0) > (cur.attempts || 0) || ((v.attempts || 0) === (cur.attempts || 0) && (v.streak || 0) >= (cur.streak || 0))) {
+            state.mastery[k] = v;
+          }
+        });
+      }
+      if (d.radarStats && typeof d.radarStats === 'object') {
+        Object.entries(d.radarStats).forEach(([k, v]) => {
+          const cur = state.radarStats[k];
+          if (!cur || (v.attempts || 0) >= (cur.attempts || 0)) state.radarStats[k] = v;
+        });
+      }
+      if (Array.isArray(d.customQuestions)) {
+        const seenStems = new Set(state.customQuestions.map(q => q.stem));
+        d.customQuestions.forEach(q => {
+          if (q && q.stem && !seenStems.has(q.stem)) {
+            seenStems.add(q.stem);
+            state.customQuestions.push({ ...q, id: 1000 + state.customQuestions.length + 1, isCustom: true });
+          }
+        });
+      }
+      if (Array.isArray(d.ramCards)) {
+        const merged = [...d.ramCards];
+        const seenIds = new Set(merged.map(c => c.id));
+        const seenCues = new Set(merged.map(c => c.cue));
+        state.ramCards.forEach(c => {
+          if (!seenIds.has(c.id) && !seenCues.has(c.cue)) merged.push(c);
+        });
+        if (merged.length) state.ramCards = merged;
+      }
+      if (d.factoryDone && typeof d.factoryDone === 'object') {
+        Object.entries(d.factoryDone).forEach(([k, v]) => { if (v) state.factoryDone[k] = true; });
+      }
+      if (d.chatThreads && typeof d.chatThreads === 'object') {
+        Object.entries(d.chatThreads).forEach(([k, v]) => {
+          if (Array.isArray(v) && v.length >= (state.chatThreads[k]?.length || 0)) state.chatThreads[k] = v;
+        });
+      }
+      if (d.lastBattlePnl) state.lastBattlePnl = d.lastBattlePnl;
+      if (d.lastQId !== undefined && d.lastQId !== null) state.lastQId = d.lastQId;
+      saveState(true);
+      renderDashboard();
+      if (!document.getElementById('view-rapid').classList.contains('hidden')) renderRapidManager();
+      if (!document.getElementById('view-quiz').classList.contains('hidden')) renderNavGrid();
+      updateSaveSyncModalUI();
+    }
+
+    function updateSaveSyncModalUI() {
+      const doneQ = Object.values(state.mastery).filter(m => (m.attempts || 0) > 0).length;
+      const masteredQ = Object.values(state.mastery).filter(m => (m.streak || 0) >= 1).length;
+      const facCnt = Object.values(state.factoryDone).filter(Boolean).length;
+      const statusEl = document.getElementById('sync-status-line');
+      const statsEl = document.getElementById('sync-stats-line');
+      if (statusEl) statusEl.textContent = `✅ 本機已存檔（最後儲存：${formatSavedTime(state.lastSavedAt)}）`;
+      if (statsEl) statsEl.textContent = `已作答 ${doneQ} 題 · 真正內化 ${masteredQ} 題 · 48h 閃背卡 ${state.ramCards.length} 張 · 改錯工廠 ${facCnt}/15 關`;
+
+      const resumeRow = document.getElementById('sync-resume-row');
+      if (resumeRow) {
+        const targetQ = state.lastQId ? getAllQuestions().find(q => q.id === state.lastQId) : null;
+        if (targetQ) {
+          resumeRow.classList.remove('hidden');
+          document.getElementById('sync-lastq-lbl').textContent = `上次停在：#${String(targetQ.id).padStart(2, '0')}（${targetQ.domain}）`;
+        } else {
+          resumeRow.classList.add('hidden');
+        }
+      }
+    }
+
+    function refreshSyncCodePreview() {
+      const box = document.getElementById('sync-code-box');
+      if (!box) return;
+      const includeChat = !!document.getElementById('sync-include-chat')?.checked;
+      box.value = encodeSyncCode(buildBackupPayload(includeChat));
+    }
+
+    function quickSaveNow(withToast = true) {
+      const ok = saveState(true);
+      updateSaveSyncModalUI();
+      refreshSyncCodePreview();
+      if (ok && withToast) showToast(`💾 已即時存檔至本機（${formatSavedTime(state.lastSavedAt)}）`);
+    }
+
+    function openSaveSyncModal(doSave = true) {
+      if (doSave) saveState(true);
+      document.getElementById('save-sync-modal').classList.remove('hidden');
+      updateSaveSyncModalUI();
+      refreshSyncCodePreview();
+    }
+
+    function closeSaveSyncModal() {
+      document.getElementById('save-sync-modal').classList.add('hidden');
+    }
+
+    function copySyncCode() {
+      saveState(true);
+      updateSaveSyncModalUI();
+      refreshSyncCodePreview();
+      const box = document.getElementById('sync-code-box');
+      const code = box.value.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          showToast('📋 已複製同步碼！貼到 LINE／備忘錄，換裝置貼回即可同步');
+        }).catch(() => {
+          box.focus(); box.select();
+          try { document.execCommand('copy'); showToast('📋 已複製同步碼！'); }
+          catch (e) { showToast('請手動全選上方同步碼複製'); }
+        });
+      } else {
+        box.focus(); box.select();
+        try { document.execCommand('copy'); showToast('📋 已複製同步碼！'); }
+        catch (e) { showToast('請手動全選上方同步碼複製'); }
+      }
+    }
+
+    function importSyncCode() {
+      const box = document.getElementById('sync-code-box');
+      const raw = (box?.value || '').trim();
+      if (!raw) { showToast('請先在輸入框貼上另一台裝置的同步碼'); return; }
+      try {
+        const d = decodeSyncCode(raw);
+        mergeImportedData(d);
+        showToast('✅ 跨裝置同步碼載入並智慧合併完成！');
+      } catch (err) {
+        showToast('❌ 同步碼格式不正確，請確認已完整複製整段代碼');
+      }
+    }
+
+    function resumeLastQuestion() {
+      if (!state.lastQId) return;
+      const allQs = getAllQuestions();
+      const idx = allQs.findIndex(q => q.id === state.lastQId);
+      if (idx < 0) return;
+      stopBattleTimer();
+      state.mode = 'practice';
+      state.sessionQueue = allQs;
+      state.currentIdx = idx;
+      document.getElementById('session-badge').textContent = `全部 ${allQs.length} 題`;
+      document.getElementById('pnl-report-view').classList.add('hidden');
+      document.getElementById('quiz-main-wrap').classList.remove('hidden');
+      closeSaveSyncModal();
+      switchTab('quiz');
+      showToast(`▶️ 已跳回第 #${String(state.lastQId).padStart(2, '0')} 題`);
+    }
+
     function exportJSON() {
-      const data = JSON.stringify({
-        version: 'v4.2', exportedAt: new Date().toISOString(),
-        mastery: state.mastery, radarStats: state.radarStats,
-        customQuestions: state.customQuestions, ramCards: state.ramCards,
-        factoryDone: state.factoryDone, chatThreads: state.chatThreads,
-        lastBattlePnl: state.lastBattlePnl
-      }, null, 2);
+      saveState(true);
+      const data = JSON.stringify(buildBackupPayload(true), null, 2);
       const blob = new Blob([data], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'blind_radar_v4_2_backup.json'; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'blind_radar_v4_3_backup.json'; a.click();
       URL.revokeObjectURL(url);
-      showToast('📥 已下載 V4.2 進度備份檔');
+      showToast('📥 已下載 V4.3 進度備份檔');
     }
 
     function importJSON(e) {
@@ -2831,12 +3107,8 @@ D. 絲球體系膜細胞
       reader.onload = () => {
         try {
           const d = JSON.parse(reader.result);
-          if (d.mastery) Object.entries(d.mastery).forEach(([k,v]) => { if (!state.mastery[k] || (v.attempts||0) >= (state.mastery[k].attempts||0)) state.mastery[k] = v; });
-          if (d.radarStats) state.radarStats = { ...state.radarStats, ...d.radarStats };
-          if (Array.isArray(d.customQuestions)) state.customQuestions = [...state.customQuestions, ...d.customQuestions];
-          if (Array.isArray(d.ramCards)) state.ramCards = [...d.ramCards, ...state.ramCards.filter(c => !d.ramCards.some(x => x.id === c.id))];
-          if (d.factoryDone) state.factoryDone = { ...state.factoryDone, ...d.factoryDone };
-          saveState(); renderDashboard(); showToast('✅ JSON 智慧合併匯入成功！');
+          mergeImportedData(d);
+          showToast('✅ JSON 智慧合併匯入成功！');
         } catch (err) { showToast('❌ 檔案格式錯誤'); }
       };
       reader.readAsText(file); e.target.value = '';
@@ -2845,9 +3117,22 @@ D. 絲球體系膜細胞
     function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
     function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
     function confirmReset() {
-      state.mastery = {}; state.radarStats = {}; state.factoryDone = {}; state.chatThreads = {}; state.lastBattlePnl = null;
-      saveState(); closeResetModal(); renderDashboard(); showToast('🗑️ 已清空 V4.2 訓練紀錄');
+      state.mastery = {}; state.radarStats = {}; state.factoryDone = {}; state.chatThreads = {}; state.lastBattlePnl = null; state.lastQId = null;
+      saveState(true); closeResetModal(); renderDashboard(); showToast('🗑️ 已清空訓練紀錄');
     }
+
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        quickSaveNow(true);
+      } else if (e.key === 'Escape') {
+        closeSaveSyncModal();
+        closeResetModal();
+      }
+    });
+
+    window.addEventListener('pagehide', () => saveState(false));
+    window.addEventListener('beforeunload', () => saveState(false));
 
     window.onload = function() {
       loadState();
