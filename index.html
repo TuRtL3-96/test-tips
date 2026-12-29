@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>單選題盲解雷達訓練營 V5.7 終極完修版｜5階段18雷達 × 全200題深度詳解 × 考場急救</title>
+  <title>單選題盲解雷達訓練營 V5.8｜5階段18雷達 × 全200題深度詳解 × 智慧未做隨機出題</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -187,7 +187,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center text-lg font-extrabold shadow shrink-0">🎯</div>
         <div class="min-w-0">
-          <div class="text-sm sm:text-base font-extrabold truncate">單選題盲解雷達訓練營 V5.7</div>
+          <div class="text-sm sm:text-base font-extrabold truncate">單選題盲解雷達訓練營 V5.8</div>
           <div class="text-[11px] t-muted truncate">實戰混戰 P&amp;L · 考卷匯入分流 · 3秒回殺 · Gemini 復仇教練</div>
         </div>
       </div>
@@ -224,7 +224,7 @@
         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold mb-2" style="background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border);">
-              V5.7 終極完修版｜5 階段 18 雷達 × 全 200 題 100% 深度 3 步逐項排雷詳解 ＋ 🆘 考場急救 SOP
+              V5.8｜全 200 題深度詳解 ＋ 🎲 預設「未做優先隨機」告別永遠從 #01 開始 ＋ 🆘 考場急救
             </span>
             <h1 class="text-xl sm:text-2xl font-extrabold">真實考場混戰 P&amp;L × 考卷分流 × 3 秒回殺 × Gemini 復仇</h1>
             <p class="text-xs sm:text-sm t-sub mt-1">不只練看穿結構，更用「盲解淨損益表」校準何時該開雷達、何時該閉嘴信課本。</p>
@@ -232,6 +232,18 @@
           <div class="inline-flex items-center p-1 rounded-xl t-soft border" style="border-color: var(--border-strong);">
             <button data-theme-btn="light" onclick="setTheme('light')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">☀️ 淺色模式</button>
             <button data-theme-btn="dark" onclick="setTheme('dark')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">🌙 深色模式</button>
+          </div>
+        </div>
+
+        <!-- Resume & Unseen Quick Strip -->
+        <div id="dash-resume-bar" class="hidden mb-4 p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs" style="background: var(--emerald-bg); border-color: var(--emerald-border);">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base shrink-0">📍</span>
+            <span id="dash-resume-txt" class="font-extrabold truncate" style="color: var(--emerald);">上次停在 #01</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="resumeLastQuestion()" class="px-3 py-1.5 rounded-lg text-xs font-extrabold t-card border hover:opacity-90" style="border-color: var(--emerald-border);">▶️ 接續上次這題</button>
+            <button onclick="launchPractice('unseen')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm">🆕 只刷未做新題</button>
           </div>
         </div>
 
@@ -249,7 +261,7 @@
             <span class="text-2xl">🎯</span>
             <div class="min-w-0">
               <div class="text-xs font-extrabold">兩步鎖定實戰 (<span id="dash-bank-cnt">200</span>題)</div>
-              <div class="text-[11px] t-muted">劃掉2誘答＋信心度校準＋3階塗黑</div>
+              <div class="text-[11px] t-muted">未做優先隨機＋劃掉2誘答＋信心校準</div>
             </div>
           </button>
 
@@ -396,7 +408,8 @@
               <button id="btn-quiz-radar-drawer" onclick="toggleQuizRadarDrawer()" class="px-3 py-1.5 rounded-xl text-xs font-bold t-soft border" style="border-color: var(--accent-border); color: var(--accent);">
                 📡 5 階段 18 雷達
               </button>
-              <button id="btn-shuffle-q" onclick="shuffleSession()" class="px-3 py-1.5 rounded-xl text-xs font-bold t-soft">🎲 洗牌</button>
+              <button id="btn-smart-order" onclick="toggleSmartRandom()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition" title="切換預設出題順序：未做優先隨機 vs. 照題號順序">🔀 未做優先隨機</button>
+              <button id="btn-shuffle-q" onclick="shuffleSession()" class="px-3 py-1.5 rounded-xl text-xs font-bold t-soft">🎲 重洗</button>
             </div>
             <span id="session-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold" style="background: var(--accent-bg); color: var(--accent);">全部 200 題</span>
           </div>
@@ -1783,6 +1796,7 @@
       lastBattlePnl: null,
       theme: 'dark',
       twoStepOn: true,
+      smartRandom: true,
       maskLevel: 0,
       lastSavedAt: null,
       lastQId: null,
@@ -1839,6 +1853,7 @@
           state.lastBattlePnl = d.lastBattlePnl || null;
           state.theme = d.theme || 'dark';
           if (typeof d.twoStepOn === 'boolean') state.twoStepOn = d.twoStepOn;
+          if (typeof d.smartRandom === 'boolean') state.smartRandom = d.smartRandom;
           if (typeof d.maskLevel === 'number') state.maskLevel = d.maskLevel;
           if (d.lastSavedAt) state.lastSavedAt = d.lastSavedAt;
           if (d.lastQId !== undefined && d.lastQId !== null) state.lastQId = d.lastQId;
@@ -1859,6 +1874,7 @@
           lastBattlePnl: state.lastBattlePnl,
           theme: state.theme,
           twoStepOn: state.twoStepOn,
+          smartRandom: state.smartRandom,
           maskLevel: state.maskLevel,
           lastSavedAt: state.lastSavedAt,
           lastQId: state.lastQId
@@ -1942,7 +1958,7 @@
       });
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'quiz') {
-        if (!state.sessionQueue.length) { state.mode = 'practice'; state.sessionQueue = getAllQuestions(); state.currentIdx = 0; }
+        if (!state.sessionQueue.length) { state.mode = 'practice'; state.sessionQueue = buildSmartQueue(getAllQuestions()); state.currentIdx = state.smartRandom ? 0 : findFirstUnseenIndex(state.sessionQueue); }
         renderQuizView();
       }
       if (tab === 'rapid') renderRapidManager();
@@ -1992,6 +2008,20 @@
         document.getElementById('kpi-last-pnl').textContent = `${net >= 0 ? '+' : ''}${net} 分`;
         document.getElementById('kpi-last-pnl').style.color = net >= 0 ? 'var(--emerald)' : 'var(--rose)';
         document.getElementById('kpi-last-score').textContent = `最近混戰總分 ${state.lastBattlePnl.score} 分`;
+      }
+
+      // Resume & Unseen Quick Strip
+      const unseenCnt = allQs.filter(q => !(state.mastery[q.id]?.attempts > 0)).length;
+      const resumeBar = document.getElementById('dash-resume-bar');
+      const resumeTxt = document.getElementById('dash-resume-txt');
+      if (resumeBar && resumeTxt) {
+        if (state.lastQId || totalAtt > 0) {
+          resumeBar.classList.remove('hidden');
+          const lastLbl = state.lastQId ? `上次停在 #${String(state.lastQId).padStart(2, '0')}` : '已有刷題紀錄';
+          resumeTxt.textContent = `${lastLbl} · 尚未做過 ${unseenCnt} / ${allQs.length} 題（目前已預設「未做優先隨機」出題）`;
+        } else {
+          resumeBar.classList.add('hidden');
+        }
       }
 
       // Weakest 2 Radars Banner
@@ -2132,37 +2162,102 @@
     // =========================================================================
     // 9. QUIZ ENGINE + REAL EXAM MIXED BATTLE (IMPROVEMENT #4)
     // =========================================================================
+    function buildSmartQueue(qs, limit = 0) {
+      let ordered;
+      if (state.smartRandom) {
+        const unseen = shuffleArr(qs.filter(q => !(state.mastery[q.id]?.attempts > 0)));
+        const review = shuffleArr(qs.filter(q => (state.mastery[q.id]?.attempts > 0) && !(state.mastery[q.id]?.streak >= 1)));
+        const mastered = shuffleArr(qs.filter(q => (state.mastery[q.id]?.streak >= 1)));
+        ordered = [...unseen, ...review, ...mastered];
+      } else {
+        ordered = [...qs].sort((a, b) => a.id - b.id);
+      }
+      return (limit && ordered.length > limit) ? ordered.slice(0, limit) : ordered;
+    }
+
+    function findFirstUnseenIndex(queue) {
+      const i1 = queue.findIndex(q => !(state.mastery[q.id]?.attempts > 0));
+      if (i1 >= 0) return i1;
+      const i2 = queue.findIndex(q => !(state.mastery[q.id]?.streak >= 1));
+      return i2 >= 0 ? i2 : 0;
+    }
+
+    function updateSmartOrderUI() {
+      const btn = document.getElementById('btn-smart-order');
+      if (!btn) return;
+      if (state.smartRandom) {
+        btn.textContent = '🔀 未做優先隨機';
+        btn.style.background = 'var(--accent-bg)';
+        btn.style.color = 'var(--accent)';
+        btn.style.borderColor = 'var(--accent-border)';
+      } else {
+        btn.textContent = '🔢 照題號順序';
+        btn.style.background = 'var(--bg-card-soft)';
+        btn.style.color = 'var(--text-muted)';
+        btn.style.borderColor = 'var(--border)';
+      }
+    }
+
+    function toggleSmartRandom() {
+      state.smartRandom = !state.smartRandom;
+      saveState();
+      updateSmartOrderUI();
+      if (state.mode === 'practice' && state.sessionQueue.length) {
+        state.sessionQueue = buildSmartQueue(state.sessionQueue);
+        state.currentIdx = state.smartRandom ? 0 : findFirstUnseenIndex(state.sessionQueue);
+        renderQuestion();
+      }
+      showToast(state.smartRandom ? '🔀 已切換：未做優先隨機（每次開啟都不重複）' : '🔢 已切換：照題號順序（自動跳至第一題未做）');
+    }
+
     function launchPractice(filter) {
       stopBattleTimer();
       state.mode = 'practice';
       const allQs = getAllQuestions();
-      let list = [...allQs], label = `全部 ${allQs.length} 題`;
-      if (filter === 'overconf') {
+      let list = buildSmartQueue(allQs);
+      let label = state.smartRandom ? `🎲 智慧未做優先 (${allQs.length}題)` : `🔢 順序題庫 (${allQs.length}題)`;
+      let startIdx = state.smartRandom ? 0 : findFirstUnseenIndex(list);
+
+      if (filter === 'unseen') {
+        const unseen = allQs.filter(q => !(state.mastery[q.id]?.attempts > 0));
+        if (!unseen.length) {
+          showToast('🏆 200 題都已做過至少 1 次！改派待複習／隨機題');
+          list = buildSmartQueue(allQs);
+          label = `🎲 全部複習 (${list.length}題)`;
+        } else {
+          list = state.smartRandom ? shuffleArr(unseen) : unseen.sort((a, b) => a.id - b.id);
+          label = `🆕 只刷未做新題 (${list.length}題)`;
+        }
+        startIdx = 0;
+      } else if (filter === 'overconf') {
         list = allQs.filter(q => (state.mastery[q.id]?.overconfCount || 0) > 0);
-        if (!list.length) { showToast('🎉 目前無過度自信地雷，改派 10 題隨機'); list = shuffleArr(allQs).slice(0, 10); label = '隨機 10 題'; }
-        else label = `🚨 過度自信地雷 (${list.length}題)`;
+        if (!list.length) { showToast('🎉 目前無過度自信地雷，改派 10 題未做隨機'); list = buildSmartQueue(allQs, 10); label = '隨機 10 題'; }
+        else { list = buildSmartQueue(list); label = `🚨 過度自信地雷 (${list.length}題)`; }
+        startIdx = 0;
       } else if (filter === 'half_blind') {
         setMaskLevel(2);
-        list = shuffleArr(allQs);
+        list = buildSmartQueue(allQs);
         label = `🕶️ Lv.2 半盲考場態 (${list.length}題)`;
+        startIdx = 0;
       } else if (filter === 'order_combo') {
-        list = allQs.filter(q => q.type === 'order' || q.type === 'combo');
+        list = buildSmartQueue(allQs.filter(q => q.type === 'order' || q.type === 'combo'));
         label = `🔢 排序＆組合矩陣 (${list.length}題)`;
+        startIdx = state.smartRandom ? 0 : findFirstUnseenIndex(list);
       }
+
       state.sessionQueue = list;
-      state.currentIdx = 0;
+      state.currentIdx = startIdx;
       document.getElementById('session-badge').textContent = label;
       document.getElementById('pnl-report-view').classList.add('hidden');
       document.getElementById('quiz-main-wrap').classList.remove('hidden');
       switchTab('quiz');
+      if (!state.smartRandom && startIdx > 0) {
+        showToast(`▶️ 已自動跳至第 #${String(list[startIdx].id).padStart(2, '0')} 題（首題未做）`);
+      }
     }
 
     function pickFeelPack(qs, limit) {
-      if (!limit || qs.length <= limit) return qs;
-      // Prioritize unmastered / less-attempted questions first so user builds feel efficiently
-      const unmastered = shuffleArr(qs.filter(q => !(state.mastery[q.id]?.streak >= 1)));
-      const mastered = shuffleArr(qs.filter(q => (state.mastery[q.id]?.streak >= 1)));
-      return [...unmastered, ...mastered].slice(0, limit);
+      return buildSmartQueue(qs, limit);
     }
 
     function launchRadar(rId, limit = 6) {
@@ -2367,6 +2462,8 @@
       document.getElementById('battle-hud').classList.toggle('hidden', !isBattle);
       document.getElementById('mask-slider-row').classList.toggle('hidden', isBattle);
       document.getElementById('btn-shuffle-q').classList.toggle('hidden', isBattle);
+      document.getElementById('btn-smart-order')?.classList.toggle('hidden', isBattle);
+      updateSmartOrderUI();
       document.getElementById('btn-quiz-radar-drawer')?.classList.toggle('hidden', isBattle);
       if (isBattle) document.getElementById('quiz-radar-drawer')?.classList.add('hidden');
       document.getElementById('battle-radar-toggle-row').classList.toggle('hidden', !isBattle);
@@ -3997,7 +4094,13 @@ D. 絲球體系膜細胞
     window.onload = function() {
       loadState();
       setTheme(state.theme, false);
-      state.sessionQueue = getAllQuestions();
+      const initQs = buildSmartQueue(getAllQuestions());
+      state.sessionQueue = initQs;
+      state.currentIdx = state.smartRandom ? 0 : findFirstUnseenIndex(initQs);
+      document.getElementById('session-badge').textContent = state.smartRandom
+        ? `🎲 智慧未做優先 (${initQs.length}題)`
+        : `🔢 順序題庫 (${initQs.length}題)`;
+      updateSmartOrderUI();
       setRapidSubtab('drill');
       switchTab('dashboard');
     };
